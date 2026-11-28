@@ -8,13 +8,17 @@ function getIniciais(nome = "") {
 }
 
 // Artista escolhido à mão por um curador — vale mais do que qualquer algoritmo.
-function ArtistaDaSemana() {
+// variante="feed": versão compacta para a coluna estreita do Feed.
+function ArtistaDaSemana({ variante = "normal" }) {
   const dados = obterArtistaDaSemana();
   if (!dados) return null;
   const { artista, obras, texto, curador, semana } = dados;
 
   return (
-    <section className={style.semana} aria-labelledby="titulo-semana">
+    <section
+      className={variante === "feed" ? `${style.semana} ${style.semanaFeed}` : style.semana}
+      aria-labelledby="titulo-semana"
+    >
       <div className={style.semanaTexto}>
         <span className={style.selo}>
           <FaStar aria-hidden="true" /> Artista da semana

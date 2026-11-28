@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import {
   FaHome,
@@ -11,10 +11,11 @@ import {
   FaFire,
 } from "react-icons/fa";
 import NavMobile from "../../components/Layout/NavMobile/NavMobile";
-import PostCard from "../../pages/Feed/PostCard/PostCard";
+import PostCard from "../Feed/PostCard/PostCard";
+import ArtistaDaSemana from "../../components/Descobrir/artistaDaSemana";
+import NovosTalentos from "../../components/Descobrir/novosTalentos";
 import Logo from "../../components/img/Logo.png";
 import { mockPosts, mockTopSemana, mockSugestoes } from "./Mockfeed";
-import Stories from "../../components/Stories/stories";
 import style from "./Feed.module.css";
 import { formatarNumero } from "../../utils/formatar";
 
@@ -81,7 +82,6 @@ function Feed() {
 
       {/* ===== Feed central ===== */}
       <main className={style.feed}>
-        <Stories />
         {/* Top artistas em carrossel — só visível em mobile/tablet */}
         <section className={style.topMobile}>
           <div className={style.topMobileTitulo}>
@@ -98,13 +98,26 @@ function Feed() {
             ))}
           </div>
         </section>
-         
-        
-        {mockPosts.map((post) => (
-          <PostCard key={post.id} post={post} />
+
+       
+
+        {mockPosts.map((post, i) => (
+          <Fragment key={post.id}>
+            <PostCard post={post} />
+            
+             {/* Visibilidade para novos talentos (ponto 1): artista escolhido
+            por um curador logo no topo do Feed */}
+             <ArtistaDaSemana variante="feed" />
+
+            {/* depois do 2.º post (ou no fim, se houver menos posts) */}
+            {i === Math.min(1, mockPosts.length - 1) && (
+              <NovosTalentos variante="feed" />
+            )}
+          </Fragment>
         ))}
       </main>
-     
+
+      
 
       {/* ===== Coluna direita (só desktop) ===== */}
       <aside className={style.asideDesktop}>

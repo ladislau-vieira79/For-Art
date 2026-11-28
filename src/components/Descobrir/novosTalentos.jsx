@@ -6,11 +6,16 @@ import style from "./Descobrir.module.css";
 
 // Mostra os novos talentos "em destaque hoje". A seleção roda todos os dias
 // (ver selecionarNovosTalentos), por isso ninguém fica de fora para sempre.
-function NovosTalentos({ quantidade = 4 }) {
-  const artistas = selecionarNovosTalentos(quantidade);
+// variante="feed": carrossel horizontal compacto para a coluna do Feed.
+function NovosTalentos({ quantidade = 4, variante = "normal" }) {
+  const noFeed = variante === "feed";
+  const artistas = selecionarNovosTalentos(noFeed ? 6 : quantidade);
 
   return (
-    <section aria-labelledby="titulo-novos">
+    <section
+      aria-labelledby="titulo-novos"
+      className={noFeed ? style.novosFeed : undefined}
+    >
       <div className={style.cabecalho}>
         <div>
           <span className={style.etiqueta}>Em destaque hoje</span>
@@ -20,10 +25,10 @@ function NovosTalentos({ quantidade = 4 }) {
             todos os dias muda a seleção, para cada artista ter a sua vez.
           </p>
         </div>
-        <Link to="/artistas" className={style.verTodos}>Ver todos os artistas →</Link>
+        <Link to="/artistas" className={style.verTodos}>Ver todos →</Link>
       </div>
 
-      <div className={style.gridNovos}>
+      <div className={noFeed ? style.carrosselNovos : style.gridNovos}>
         {artistas.map((a) => (
           <div key={a.id} className={style.cartao}>
             <span className={style.fita}>Novo talento</span>
@@ -38,9 +43,11 @@ function NovosTalentos({ quantidade = 4 }) {
         ))}
       </div>
 
-      <p className={style.nota}>
-        <FaSyncAlt aria-hidden="true" /> A seleção muda todos os dias à meia-noite.
-      </p>
+      {!noFeed && (
+        <p className={style.nota}>
+          <FaSyncAlt aria-hidden="true" /> A seleção muda todos os dias à meia-noite.
+        </p>
+      )}
     </section>
   );
 }
