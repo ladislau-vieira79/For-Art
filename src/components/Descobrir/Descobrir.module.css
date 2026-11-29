@@ -6,7 +6,11 @@
 .semana,
 .semana *,
 .semana *::before,
-.semana *::after {
+.semana *::after,
+.novosFeed,
+.novosFeed *,
+.novosFeed *::before,
+.novosFeed *::after {
   box-sizing: border-box;
 }
 
@@ -445,5 +449,152 @@
 
   .colecao {
     min-height: 170px;
+  }
+}
+
+
+/* =====================================================================
+   VARIANTES PARA O FEED (coluna estreita, ~520px)
+   Só se aplicam quando o componente recebe variante="feed".
+   ===================================================================== */
+
+/* ----- Artista da semana (compacto) ----- */
+.semanaFeed {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(2, 11, 36, 0.18);
+}
+
+.semanaFeed .semanaTexto {
+  gap: 12px;
+}
+
+.semanaFeed .avatarGrande {
+  width: 60px;
+  height: 60px;
+  font-size: 1.15rem;
+}
+
+.semanaFeed .nomeArtista {
+  font-size: 1.2rem;
+}
+
+.semanaFeed .citacao {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.semanaFeed .semanaObras {
+  gap: 8px;
+}
+
+.semanaFeed .obraMiniImg {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+}
+
+.semanaFeed .acoes > * {
+  flex: 1 1 140px;
+  height: 40px;
+  padding: 0 14px;
+  font-size: 0.82rem;
+}
+
+/* ----- Novos talentos (carrossel) ----- */
+.novosFeed {
+  margin-bottom: 24px;
+  padding: 18px 0 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+}
+
+.novosFeed .cabecalho {
+  align-items: center;
+  margin: 0 16px 14px;
+}
+
+.novosFeed .etiqueta {
+  margin-bottom: 2px;
+  font-size: 11px;
+}
+
+.novosFeed .titulo {
+  font-size: 1.1rem;
+}
+
+.novosFeed .subtitulo {
+  display: none;
+}
+
+.carrosselNovos {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px 4px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.carrosselNovos::-webkit-scrollbar {
+  display: none;
+}
+
+.carrosselNovos .cartao {
+  flex: 0 0 168px;
+  scroll-snap-align: start;
+}
+
+/* Tablet e mobile: secção afastada das paredes + carrossel com scroll lateral */
+@media (max-width: 1024px) {
+  .novosFeed {
+    margin: 0 16px 24px;
+    padding: 16px 0 12px;
+  }
+
+  .novosFeed .cabecalho {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    margin: 0 16px 10px;
+  }
+
+  .carrosselNovos {
+    display: flex;
+    gap: 12px;
+    padding: 12px 16px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  .carrosselNovos .cartao {
+    flex: 0 0 168px;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .semanaFeed {
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .novosFeed {
+    margin: 0 12px 20px;
+  }
+
+  .carrosselNovos .cartao {
+    flex-basis: 156px;
   }
 }

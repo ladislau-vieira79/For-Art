@@ -15,6 +15,7 @@ import PostCard from "../Feed/PostCard/PostCard";
 import ArtistaDaSemana from "../../components/Descobrir/artistaDaSemana";
 import NovosTalentos from "../../components/Descobrir/novosTalentos";
 import Logo from "../../components/img/Logo.png";
+import Stories from "../../components/Stories/stories";
 import { mockPosts, mockTopSemana, mockSugestoes } from "./Mockfeed";
 import style from "./Feed.module.css";
 import { formatarNumero } from "../../utils/formatar";
@@ -82,6 +83,7 @@ function Feed() {
 
       {/* ===== Feed central ===== */}
       <main className={style.feed}>
+        <Stories />
         {/* Top artistas em carrossel — só visível em mobile/tablet */}
         <section className={style.topMobile}>
           <div className={style.topMobileTitulo}>
@@ -98,7 +100,8 @@ function Feed() {
             ))}
           </div>
         </section>
-
+         
+           
        
 
         {mockPosts.map((post, i) => (
@@ -109,6 +112,8 @@ function Feed() {
             por um curador logo no topo do Feed */}
              <ArtistaDaSemana variante="feed" />
 
+             <br/>
+
             {/* depois do 2.º post (ou no fim, se houver menos posts) */}
             {i === Math.min(1, mockPosts.length - 1) && (
               <NovosTalentos variante="feed" />
@@ -117,7 +122,7 @@ function Feed() {
         ))}
       </main>
 
-      
+    
 
       {/* ===== Coluna direita (só desktop) ===== */}
       <aside className={style.asideDesktop}>
