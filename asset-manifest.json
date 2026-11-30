@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/For-Art/static/css/main.f3c6994b.css",
-    "main.js": "/For-Art/static/js/main.45a5da9d.js",
+    "main.css": "/For-Art/static/css/main.2429d752.css",
+    "main.js": "/For-Art/static/js/main.3e53b273.js",
     "static/js/453.21dc46a3.chunk.js": "/For-Art/static/js/453.21dc46a3.chunk.js",
     "static/media/Foto3.png": "/For-Art/static/media/Foto3.15250bbe382eaef4a6af.png",
     "static/media/Foto2.png": "/For-Art/static/media/Foto2.82bc850107111869a5a6.png",
@@ -13,12 +13,12 @@
     "static/media/Logo.png": "/For-Art/static/media/Logo.fb013a7e05a52510bc0d.png",
     "static/media/carcere mental.jpg": "/For-Art/static/media/carcere mental.76217ca339db358001b5.jpg",
     "index.html": "/For-Art/index.html",
-    "main.f3c6994b.css.map": "/For-Art/static/css/main.f3c6994b.css.map",
-    "main.45a5da9d.js.map": "/For-Art/static/js/main.45a5da9d.js.map",
+    "main.2429d752.css.map": "/For-Art/static/css/main.2429d752.css.map",
+    "main.3e53b273.js.map": "/For-Art/static/js/main.3e53b273.js.map",
     "453.21dc46a3.chunk.js.map": "/For-Art/static/js/453.21dc46a3.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.f3c6994b.css",
-    "static/js/main.45a5da9d.js"
+    "static/css/main.2429d752.css",
+    "static/js/main.3e53b273.js"
   ]
 }
