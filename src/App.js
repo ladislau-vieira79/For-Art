@@ -1,6 +1,7 @@
 
 import './App.css';
 import { BrowserRouter, Route, Routes, Link } from 'react-router-dom';
+import LayoutMobile from "./components/Layout/LayoutMobile/layoutMobile";
 import Carregamento from './components/Carregamento/Carregamento';
 import Explorar from './pages/Explorar/Explorar';
 import Galerias from './pages/Galerias/Galerias';
@@ -24,28 +25,31 @@ function App() {
   return (
     <div className="App">
      
-      <BrowserRouter  basename={process.env.PUBLIC_URL}>
+       <BrowserRouter basename={process.env.PUBLIC_URL}>
        <Carregamento/> 
+       <LayoutMobile>
         <Routes>
+          {/* Sem barras */}
           <Route path="/" element={<Home />} />
-          <Route path="/Galerias" element={<Galerias />} />
-          <Route path="/Feed" element={<Feed />} />
-          <Route path="/Explorar" element={<Explorar />} />
-          <Route path="/Sobre" element={<Sobre />} />
-          <Route path="/Artistas" element={<Artistas />} />
-          <Route path="/mensagens" element={<Mensagens />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/cadastro" element={<Cadastro />} />
+
+          {/* Com barras (mobile/tablet) */}
+          <Route path="/feed" element={<Feed />} />
+          <Route path="/explorar" element={<Explorar />} />
+          <Route path="/artistas" element={<Artistas />} />
           <Route path="/artista/:id" element={<PerfilArtistas />} />
+          <Route path="/galerias" element={<Galerias />} />
           <Route path="/galeria/:id" element={<PerfilGaleria />} />
+          <Route path="/sobre" element={<Sobre />} />
           <Route path="/obra/:id" element={<Obra />} />
           <Route path="/colecao/:slug" element={<Colecao />} />
-          <Route path="/publicar" element={<PublicarObra />} />
+          <Route path="/mensagens" element={<Mensagens />} />
           <Route path="/notificacoes" element={<Notificacoes />} />
-          <Route path="/Cadastro" element={<Cadastro />} />
-          <Route path="/Login" element={<Login />} />
+          <Route path="/publicar" element={<PublicarObra />} />
         </Routes>
-
-  
-      </BrowserRouter>
+      </LayoutMobile>
+    </BrowserRouter>
      
 
     </div>

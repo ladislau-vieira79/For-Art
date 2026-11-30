@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaSearch, FaFire } from "react-icons/fa";
-import NavBar from "../../components/Layout/NavBar/NavBar";
 import CardArtista from "../../components/common/CardArtistas/CardArtista";
 import { ESPECIALIDADES, PAISES, mockArtistas } from "./mockArtistas";
 import Descobrir from "../../components/Descobrir/Descobrir";
@@ -66,7 +65,7 @@ function Artistas() {
 
   return (
     <div>
-      <NavBar />
+     
 
       <main className={style.pagina}>
         <div className={style.cabecalho}>

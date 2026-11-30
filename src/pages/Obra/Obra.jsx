@@ -11,8 +11,6 @@ import {
   FaMapMarkerAlt,
   FaArrowLeft,
 } from "react-icons/fa";
-import NavBar from "../../components/Layout/NavBar/NavBar";
-import Footer from "../../components/Layout/Footer";
 import { obterObra, obterOutrasObras } from "./MockObra";
 import style from "./Obra.module.css";
 import { formatarNumero } from "../../utils/formatar";
@@ -59,13 +57,13 @@ function Obra() {
   if (!obra) {
     return (
       <>
-        <NavBar />
+       
         <main className={style.pagina}>
           <p className={style.vazio}>
             Obra não encontrada. <Link to="/explorar">Explorar obras</Link>
           </p>
         </main>
-        <Footer />
+        
       </>
     );
   }
@@ -74,7 +72,7 @@ function Obra() {
 
   return (
     <>
-      <NavBar />
+      
 
       <main className={style.pagina}>
         <Link to={`/artista/${obra.artista.id}`} className={style.voltar}>
@@ -210,7 +208,7 @@ function Obra() {
         )}
       </main>
 
-      <Footer />
+      
     </>
   );
 }

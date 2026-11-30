@@ -10,8 +10,6 @@ import {
   FaCheckCircle,
   FaCalendarAlt,
 } from "react-icons/fa";
-import NavBar from "../../components/Layout/NavBar/NavBar";
-import Footer from "../../components/Layout/Footer";
 import { obterPerfilArtista } from "./mockperfilartistas";
 import style from "./PerfilArtistas.module.css";
 import { formatarNumero } from "../../utils/formatar";
@@ -50,21 +48,21 @@ function PerfilArtista() {
   if (!artista) {
     return (
       <>
-        <NavBar />
+      
         <main className={style.pagina}>
           <p className={style.vazio}>
             Artista não encontrado.{" "}
             <Link to="/artistas">Voltar à lista de artistas</Link>
           </p>
         </main>
-        <Footer />
+        
       </>
     );
   }
 
   return (
     <>
-      <NavBar />
+     
 
       <main className={style.pagina}>
         {/* ===== Capa + avatar ===== */}
@@ -245,7 +243,7 @@ function PerfilArtista() {
         )}
       </main>
 
-      <Footer />
+      
     </>
   );
 }

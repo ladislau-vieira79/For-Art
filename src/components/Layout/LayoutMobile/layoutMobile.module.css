@@ -1,0 +1,6 @@
+/* Espaço no fundo para a barra inferior fixa não tapar o fim das páginas */
+@media (max-width: 1024px) {
+  .conteudo {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+}

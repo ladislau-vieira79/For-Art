@@ -46,14 +46,8 @@ function Feed() {
 
   return (
     <div className={style.layout}>
-      {/* ===== Barra de topo (só mobile/tablet) =====
-          Componente próprio (NavMobile): logo centrado (-> Home) e ícone
-          de mensagens à esquerda. Fica escondido em desktop pelo seu
-          próprio CSS — o resto do Feed (sidebar, posts, aside) não foi
-          tocado. */}
-      <div className={style.navMobileWrap}>
-        <NavMobile />
-      </div>
+     
+    
 
       {/* ===== Navegação lateral (desktop) / inferior (mobile) ===== */}
       <nav className={style.sidebar}>

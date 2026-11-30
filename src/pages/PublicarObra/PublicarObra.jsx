@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaCloudUploadAlt, FaTimes, FaCheckCircle, FaTag } from "react-icons/fa";
-import NavBar from "../../components/Layout/NavBar/NavBar";
-import Footer from "../../components/Layout/Footer";
 import {
   TECNICAS,
   EDICOES,
@@ -126,7 +124,7 @@ function PublicarObra() {
   if (publicada) {
     return (
       <>
-        <NavBar />
+        
         <main className={style.pagina}>
           <div className={style.sucesso}>
             <FaCheckCircle className={style.sucessoIcone} aria-hidden="true" />
@@ -142,7 +140,7 @@ function PublicarObra() {
             </div>
           </div>
         </main>
-        <Footer />
+       
       </>
     );
   }
@@ -151,7 +149,7 @@ function PublicarObra() {
 
   return (
     <>
-      <NavBar />
+     
 
       <main className={style.pagina}>
         <header className={style.topo}>
@@ -339,7 +337,7 @@ function PublicarObra() {
         </div>
       </main>
 
-      <Footer />
+      
     </>
   );
 }

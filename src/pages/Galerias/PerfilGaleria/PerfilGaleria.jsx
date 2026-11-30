@@ -10,8 +10,6 @@ import {
   FaCheckCircle,
   FaBuilding,
 } from "react-icons/fa";
-import NavBar from "../../../components/Layout/NavBar/NavBar";
-import Footer from "../../../components/Layout/Footer";
 import CardArtista from "../../../components/common/CardArtistas/CardArtista";
 import { obterPerfilGaleria } from "./MockPerfilGaleria";
 import style from "./PerfilGaleria.module.css";
@@ -53,21 +51,21 @@ function PerfilGaleria() {
   if (!galeria) {
     return (
       <>
-        <NavBar />
+      
         <main className={style.pagina}>
           <p className={style.vazio}>
             Galeria não encontrada.{" "}
             <Link to="/galerias">Voltar à lista de galerias</Link>
           </p>
         </main>
-        <Footer />
+        
       </>
     );
   }
 
   return (
     <>
-      <NavBar />
+    
 
       <main className={style.pagina}>
         {/* ===== Capa + logo ===== */}
@@ -269,7 +267,7 @@ function PerfilGaleria() {
         )}
       </main>
 
-      <Footer />
+      
     </>
   );
 }

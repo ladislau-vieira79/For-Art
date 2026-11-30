@@ -12,8 +12,6 @@ import {
   FaTimes,
   FaCheckDouble,
 } from "react-icons/fa";
-import NavBar from "../../components/Layout/NavBar/NavBar";
-import Footer from "../../components/Layout/Footer";
 import { mockNotificacoes } from "./mockNotificacoes";
 import style from "./Notificacoes.module.css";
 
@@ -59,7 +57,7 @@ function Notificacoes() {
 
   return (
     <>
-      <NavBar />
+      
 
       <main className={style.pagina}>
         <div className={style.caixa}>
@@ -137,7 +135,7 @@ function Notificacoes() {
         </div>
       </main>
 
-      <Footer />
+      
     </>
   );
 }
