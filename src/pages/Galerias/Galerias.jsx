@@ -1,6 +1,7 @@
 
 import { useMemo, useState } from "react";
 import { FaSearch } from "react-icons/fa";
+import NavBar from "../../components/Layout/NavBar/NavBar"
 import CardGaleria from "../../pages/Galerias/CardGalerias/CardGalerias";
 import { AREAS_INTERESSE, PAISES, mockGalerias } from "./Mockgalerias";
 import style from "./Galerias.module.css";

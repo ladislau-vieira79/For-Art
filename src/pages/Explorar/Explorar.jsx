@@ -1,8 +1,10 @@
 
 import { useMemo, useState } from "react";
-import { FaSearch } from "react-icons/fa";
-import Card from "../../components/common/Card/Card";
-import { CATEGORIAS, TECNICAS, PAISES, Mockobras } from "./Mockobras";
+import { FaSearch, FaTimes, FaSlidersH, FaRegImages } from "react-icons/fa";
+import NavBar from "../../components/Layout/NavBar/NavBar";
+import CardObra from "./CardObra/CardObra";
+import { CATEGORIAS, TECNICAS, PAISES, mockObras } from "./mockObras";
+import { formatarNumero } from "../../utils/formatar";
 import style from "./Explorar.module.css";
 
 const POR_PAGINA = 10;
@@ -32,7 +34,7 @@ function Explorar() {
   // TODO: quando ligares à API, troca este useMemo por um fetch com estes
   // filtros como query params, e a paginação por um "cursor"/"page" do backend.
   const obrasFiltradas = useMemo(() => {
-    let lista = [...Mockobras];
+    let lista = [...mockObras];
     const faixa = FAIXAS_PRECO[faixaPreco];
 
     if (categoria) lista = lista.filter((o) => o.Categoria_Artista === categoria);
@@ -79,6 +81,18 @@ function Explorar() {
     setVisiveis(POR_PAGINA);
   }
 
+  const temFiltros =
+    categoria || tecnica || pais || faixaPreco !== 0 || pesquisa.trim() !== "";
+
+  // nº de obras por categoria (para mostrar nos chips)
+  const contagem = useMemo(() => {
+    const c = {};
+    mockObras.forEach((o) => {
+      c[o.Categoria_Artista] = (c[o.Categoria_Artista] || 0) + 1;
+    });
+    return c;
+  }, []);
+
   // reinicia a paginação sempre que um filtro muda
   function comReinicio(setter) {
     return (valor) => {
@@ -88,112 +102,162 @@ function Explorar() {
   }
 
   return (
-    <div>
-     
+    <div className={style.raiz}>
+      <NavBar />
 
-      <main className={style.pagina}>
-        <div className={style.buscaLinha}>
+      {/* ===== Cabeçalho ===== */}
+      <header className={style.hero}>
+        <div className={style.heroInterior}>
+          <span className={style.etiqueta}>Explorar</span>
+          <h1 className={style.titulo}>Descobre obras de artistas lusófonos</h1>
+          <p className={style.subtitulo}>
+            Pintura, escultura, fotografia e arte digital — de talentos
+            emergentes a artistas consagrados, num só lugar.
+          </p>
+
           <div className={style.busca}>
             <FaSearch aria-hidden="true" />
             <input
               type="text"
-              placeholder="Pesquisar obras, artistas ou técnicas"
+              placeholder="Pesquisar obras ou artistas"
+              aria-label="Pesquisar obras ou artistas"
               value={pesquisa}
               onChange={(e) => comReinicio(setPesquisa)(e.target.value)}
             />
+            {pesquisa && (
+              <button
+                className={style.limparBusca}
+                onClick={() => comReinicio(setPesquisa)("")}
+                aria-label="Limpar pesquisa"
+              >
+                <FaTimes />
+              </button>
+            )}
           </div>
         </div>
+      </header>
 
-        <div className={style.filtros}>
-          <select
-            className={style.filtro}
-            value={categoria}
-            onChange={(e) => comReinicio(setCategoria)(e.target.value)}
+      <main className={style.pagina}>
+        {/* ===== Categorias (chips) ===== */}
+        <div className={style.chips} role="group" aria-label="Categorias">
+          <button
+            className={!categoria ? `${style.chip} ${style.chipAtivo}` : style.chip}
+            onClick={() => comReinicio(setCategoria)("")}
           >
-            <option value="">Categoria</option>
-            {CATEGORIAS.map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
-          </select>
-
-          <select
-            className={style.filtro}
-            value={tecnica}
-            onChange={(e) => comReinicio(setTecnica)(e.target.value)}
-          >
-            <option value="">Técnica</option>
-            {TECNICAS.map((t) => (
-              <option key={t} value={t}>{t}</option>
-            ))}
-          </select>
-
-          <select
-            className={style.filtro}
-            value={faixaPreco}
-            onChange={(e) => comReinicio(setFaixaPreco)(Number(e.target.value))}
-          >
-            {FAIXAS_PRECO.map((f, i) => (
-              <option key={f.label} value={i}>{f.label}</option>
-            ))}
-          </select>
-
-          <select
-            className={style.filtro}
-            value={pais}
-            onChange={(e) => comReinicio(setPais)(e.target.value)}
-          >
-            <option value="">País</option>
-            {PAISES.map((p) => (
-              <option key={p} value={p}>{p}</option>
-            ))}
-          </select>
-
-          <button className={style.limpar} onClick={limparFiltros}>
-            Limpar filtros
+            Todas <span className={style.chipNum}>{mockObras.length}</span>
           </button>
-        </div>
-
-        <div className={style.ordenacao}>
-          {ORDENACOES.map((op) => (
+          {CATEGORIAS.map((c) => (
             <button
-              key={op.key}
-              className={
-                op.key === ordenar ? `${style.aba} ${style.abaAtiva}` : style.aba
-              }
-              onClick={() => setOrdenar(op.key)}
+              key={c}
+              className={categoria === c ? `${style.chip} ${style.chipAtivo}` : style.chip}
+              onClick={() => comReinicio(setCategoria)(categoria === c ? "" : c)}
             >
-              {op.label}
+              {c} <span className={style.chipNum}>{contagem[c] || 0}</span>
             </button>
           ))}
         </div>
 
+        {/* ===== Filtros + ordenação ===== */}
+        <div className={style.barra}>
+          <div className={style.filtros}>
+            <span className={style.filtrosRotulo}>
+              <FaSlidersH aria-hidden="true" /> Filtros
+            </span>
+
+            <select
+              className={tecnica ? `${style.filtro} ${style.filtroAtivo}` : style.filtro}
+              value={tecnica}
+              aria-label="Técnica"
+              onChange={(e) => comReinicio(setTecnica)(e.target.value)}
+            >
+              <option value="">Técnica</option>
+              {TECNICAS.map((t) => (
+                <option key={t} value={t}>{t}</option>
+              ))}
+            </select>
+
+            <select
+              className={faixaPreco ? `${style.filtro} ${style.filtroAtivo}` : style.filtro}
+              value={faixaPreco}
+              aria-label="Preço"
+              onChange={(e) => comReinicio(setFaixaPreco)(Number(e.target.value))}
+            >
+              {FAIXAS_PRECO.map((f, i) => (
+                <option key={f.label} value={i}>{f.label}</option>
+              ))}
+            </select>
+
+            <select
+              className={pais ? `${style.filtro} ${style.filtroAtivo}` : style.filtro}
+              value={pais}
+              aria-label="País"
+              onChange={(e) => comReinicio(setPais)(e.target.value)}
+            >
+              <option value="">País</option>
+              {PAISES.map((p) => (
+                <option key={p} value={p}>{p}</option>
+              ))}
+            </select>
+
+            {temFiltros && (
+              <button className={style.limpar} onClick={limparFiltros}>
+                <FaTimes aria-hidden="true" /> Limpar
+              </button>
+            )}
+          </div>
+
+          <div className={style.ordenacao} role="group" aria-label="Ordenar por">
+            {ORDENACOES.map((op) => (
+              <button
+                key={op.key}
+                className={
+                  op.key === ordenar ? `${style.aba} ${style.abaAtiva}` : style.aba
+                }
+                aria-pressed={op.key === ordenar}
+                onClick={() => setOrdenar(op.key)}
+              >
+                {op.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <p className={style.contagem} aria-live="polite">
+          <strong>{formatarNumero(obrasFiltradas.length)}</strong>{" "}
+          {obrasFiltradas.length === 1 ? "obra encontrada" : "obras encontradas"}
+        </p>
+
+        {/* ===== Grelha ===== */}
         {obrasVisiveis.length > 0 ? (
           <div className={style.grid}>
             {obrasVisiveis.map((obra) => (
-              <Card
-                key={obra.id}
-                imagem={obra.imagem}
-                Titulo_obra={obra.Titulo_obra}
-                Nome_artista={obra.Nome_artista}
-                Categoria_Artista={obra.Categoria_Artista}
-                Preco={obra.Preco}
-                to={`/obra/${obra.id}`}
-              />
+              <CardObra key={obra.id} obra={obra} />
             ))}
           </div>
         ) : (
-          <p className={style.vazio}>
-            Nenhuma obra encontrada com estes filtros. Tenta ajustar a pesquisa.
-          </p>
+          <div className={style.vazio}>
+            <FaRegImages aria-hidden="true" />
+            <h2>Nenhuma obra encontrada</h2>
+            <p>Tenta outra pesquisa ou remove alguns filtros.</p>
+            <button className={style.btnVazio} onClick={limparFiltros}>
+              Limpar filtros
+            </button>
+          </div>
         )}
 
         {temMais && (
-          <button
-            className={style.carregarMais}
-            onClick={() => setVisiveis((v) => v + POR_PAGINA)}
-          >
-            Carregar mais obras
-          </button>
+          <div className={style.maisBox}>
+            <p className={style.maisTexto}>
+              A mostrar {formatarNumero(obrasVisiveis.length)} de{" "}
+              {formatarNumero(obrasFiltradas.length)} obras
+            </p>
+            <button
+              className={style.carregarMais}
+              onClick={() => setVisiveis((v) => v + POR_PAGINA)}
+            >
+              Carregar mais obras
+            </button>
+          </div>
         )}
       </main>
 

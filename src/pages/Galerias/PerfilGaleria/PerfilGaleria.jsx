@@ -10,6 +10,7 @@ import {
   FaCheckCircle,
   FaBuilding,
 } from "react-icons/fa";
+
 import CardArtista from "../../../components/common/CardArtistas/CardArtista";
 import { obterPerfilGaleria } from "./MockPerfilGaleria";
 import style from "./PerfilGaleria.module.css";

@@ -11,6 +11,7 @@ import {
   FaMapMarkerAlt,
   FaArrowLeft,
 } from "react-icons/fa";
+
 import { obterObra, obterOutrasObras } from "./MockObra";
 import style from "./Obra.module.css";
 import { formatarNumero } from "../../utils/formatar";

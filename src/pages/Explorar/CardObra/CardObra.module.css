@@ -1,0 +1,352 @@
+/* reset local: não depende do CSS global do projeto */
+.card,
+.card *,
+.card *::before,
+.card *::after {
+  box-sizing: border-box;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #ececec;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px);
+  border-color: #dbe5fb;
+  box-shadow: 0 18px 40px rgba(2, 11, 36, 0.12);
+}
+
+/* ===== Imagem ===== */
+.imagemBox {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e9edf5, #f5f5f5);
+}
+
+.imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.card:hover .imagem {
+  transform: scale(1.06);
+}
+
+.degrade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(2, 11, 36, 0.55), rgba(2, 11, 36, 0) 45%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.card:hover .degrade,
+.card:focus-within .degrade {
+  opacity: 1;
+}
+
+.categoria {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  color: #0b3b91;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+.emAlta {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #ffb800;
+  color: #171717;
+  font-size: 11.5px;
+  font-weight: 700;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.emAlta svg {
+  color: #ff6b00;
+}
+
+.card:hover .emAlta {
+  opacity: 0;
+}
+
+.verObra {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  border-radius: 999px;
+  background: #155eef;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.card:hover .verObra,
+.card:focus-within .verObra {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Favorito ===== */
+.favorito {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  color: #171717;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.favorito:hover {
+  transform: scale(1.1);
+}
+
+.favoritoAtivo {
+  color: #e11d48;
+}
+
+/* ===== Corpo ===== */
+.corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 16px 14px;
+  flex: 1;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #171717;
+}
+
+/* o link estica-se por cima de todo o card: o card inteiro é clicável */
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.card:has(.link:focus-visible) {
+  outline: 3px solid rgba(21, 94, 239, 0.45);
+  outline-offset: 2px;
+}
+
+.artista {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.avatar {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #155eef, #0b3b91);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.artistaNome {
+  min-width: 0;
+  font-size: 13.5px;
+  color: #555555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rodape {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.precoBox {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.precoRotulo {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.preco {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ff6b00;
+  white-space: nowrap;
+}
+
+.consulta {
+  color: #555555;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.views {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+/* ecrãs sem hover (telemóvel/tablet): o botão "Ver obra" não aparece,
+   o card inteiro continua clicável */
+@media (hover: none) {
+  .verObra,
+  .degrade {
+    display: none;
+  }
+
+  .card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: #ececec;
+  }
+
+  .card:hover .imagem {
+    transform: none;
+  }
+
+  .card:hover .emAlta {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    border-radius: 14px;
+  }
+
+  .categoria {
+    top: 8px;
+    left: 8px;
+    padding: 4px 9px;
+    font-size: 10.5px;
+  }
+
+  .favorito {
+    top: 6px;
+    right: 6px;
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .emAlta {
+    left: 8px;
+    bottom: 8px;
+    font-size: 10.5px;
+    padding: 4px 8px;
+  }
+
+  .corpo {
+    padding: 12px 12px 12px;
+    gap: 8px;
+  }
+
+  .titulo {
+    font-size: 0.93rem;
+  }
+
+  .artistaNome {
+    font-size: 12.5px;
+  }
+
+  .avatar {
+    width: 22px;
+    height: 22px;
+  }
+
+  .preco {
+    font-size: 0.95rem;
+  }
+
+  .consulta {
+    font-size: 0.85rem;
+  }
+
+  .views {
+    font-size: 11.5px;
+  }
+}

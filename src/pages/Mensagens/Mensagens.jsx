@@ -8,6 +8,7 @@ import {
   FaTag,
   FaRegComments,
 } from "react-icons/fa";
+import NavBar from "../../components/Layout/NavBar/NavBar"
 import { mockConversas } from "./MockMensagens";
 import style from "./Mensagens.module.css";
 import { formatarNumero } from "../../utils/formatar";

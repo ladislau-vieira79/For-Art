@@ -12,6 +12,7 @@ import {
   FaTimes,
   FaCheckDouble,
 } from "react-icons/fa";
+import NavBar from "../../components/Layout/NavBar/NavBar"
 import { mockNotificacoes } from "./mockNotificacoes";
 import style from "./Notificacoes.module.css";
 
