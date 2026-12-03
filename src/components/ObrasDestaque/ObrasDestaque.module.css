@@ -10,14 +10,18 @@
 }
 
 .secao {
-  background: #0a0e2a;
-  padding: 64px 0;
+  background: #f5f5f5;
+  padding: 64px 0 72px;
   overflow: hidden;
 }
 
 .cabecalho {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
   padding: 0 5em;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 }
 
 .etiqueta {
@@ -25,35 +29,46 @@
   font-size: 12px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #ffb800;
-  font-weight: 600;
+  color: #155eef;
+  font-weight: 700;
   margin-bottom: 8px;
 }
 
 .cabecalho h2 {
-  color: #ffffff;
+  color: #171717;
   font-size: 28px;
   font-weight: 700;
   margin: 0;
 }
 
-/* pista = "janela" visível; esconde o que sai fora, e esbate as pontas */
+.verTodas {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border: 1.5px solid #155eef;
+  border-radius: 999px;
+  color: #155eef;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.verTodas:hover {
+  background: #155eef;
+  color: #ffffff;
+}
+
+/* pista = "janela" visível; esbate as pontas.
+   O padding vertical dá espaço à sombra e à subida dos cards no hover. */
 .pista {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 4%,
-    black 96%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 4%,
-    black 96%,
-    transparent
-  );
+  padding: 24px 0 28px;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
 }
 
 /* trilho = faixa comprida que desliza dentro da pista */
@@ -62,10 +77,11 @@
   gap: 20px;
   width: max-content;
   padding: 0 5em;
-  animation: rolar 32s linear infinite;
+  animation: rolar 60s linear infinite;
 }
 
-.pista:hover .trilho {
+.pista:hover .trilho,
+.pista:focus-within .trilho {
   animation-play-state: paused;
 }
 
@@ -80,60 +96,19 @@
   }
 }
 
-.cartao {
+.item {
   flex: 0 0 260px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-.cartao:hover {
-  transform: translateY(-4px);
-  border-color: rgba(21, 94, 239, 0.5);
-}
+/* quem pede menos movimento: sem animação, e o carrossel passa a rolar à mão */
+@media (prefers-reduced-motion: reduce) {
+  .pista {
+    overflow-x: auto;
+  }
 
-.fotoWrapper {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-}
-
-.foto {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.5s ease;
-}
-
-.cartao:hover .foto {
-  transform: scale(1.05);
-}
-
-.info {
-  padding: 16px 18px 20px;
-}
-
-.info h3 {
-  font-size: 16px;
-  font-weight: 800;
-  margin: 0 0 6px;
-  color: #ffffff;
-}
-
-.info p {
-  font-size: 13px;
-  color: #b8b8b8;
-  line-height: 1.4;
-  margin: 0;
-}
-
-.cargo {
-  color: #9ca3af;
-  font-weight: 600;
+  .trilho {
+    animation: none;
+  }
 }
 
 /* ==========================
@@ -147,8 +122,8 @@
     padding: 0 2.5em;
     gap: 16px;
   }
-  .cartao {
-    flex-basis: 220px;
+  .item {
+    flex-basis: 232px;
   }
 }
 
@@ -157,31 +132,26 @@
    ========================== */
 @media (max-width: 640px) {
   .secao {
-    padding: 48px 0;
+    padding: 48px 0 52px;
   }
   .cabecalho {
     padding: 0 1.2em;
+    align-items: center;
   }
   .cabecalho h2 {
     font-size: 22px;
   }
+  .verTodas {
+    height: 38px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
   .trilho {
     padding: 0 1.2em;
     gap: 12px;
-    /* em ecrãs de toque, animação automática pode ser desconfortável
-       de ler — reduz a velocidade para dar mais tempo por cartão */
-    animation-duration: 46s;
+    animation-duration: 80s;
   }
-  .cartao {
-    flex-basis: 170px;
-  }
-  .info {
-    padding: 12px 14px 14px;
-  }
-  .info h3 {
-    font-size: 14px;
-  }
-  .info p {
-    font-size: 11.5px;
+  .item {
+    flex-basis: 172px;
   }
 }

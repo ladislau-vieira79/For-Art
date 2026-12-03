@@ -104,6 +104,8 @@
 }
 
 .foto {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   aspect-ratio: 16 / 10;
   border-radius: 20px;
@@ -115,7 +117,18 @@
   transition: background 0.3s ease;
 }
 
+/* sombra no fundo da foto para a legenda ler bem sobre qualquer imagem */
+.foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(2, 11, 36, 0.65), rgba(2, 11, 36, 0) 55%);
+  pointer-events: none;
+}
+
 .legenda {
+  position: relative;
+  z-index: 1;
   color: #ffffff;
   font-weight: 700;
   font-size: 15px;

@@ -1,54 +1,51 @@
 
-import styles from './ObrasDestaque.module.css'
-import Foto1 from '../img/carcere mental.jpg'
-// nota: mantive o teu caminho/nome de ficheiro original. Se este componente
-// estiver numa subpasta diferente de onde estava antes, ajusta os "../"
-// conforme a localização real da pasta img/ no teu projeto.
+import { Link } from "react-router-dom";
+import { FaArrowRight } from "react-icons/fa";
+import CardObra from "../../pages/Explorar/CardObra/CardObra";
+import { mockObras } from "../../pages/Explorar/mockObras";
+import styles from "./ObrasDestaque.module.css";
 
-const Obras = [
-  { id: 1, Autor: 'Osvaldo Vieira', TituloObra: 'Cárcere Mental', imagem: Foto1 },
-  { id: 2, Autor: 'Osvaldo Vieira', TituloObra: 'Cárcere Mental', imagem: Foto1 },
-  { id: 3, Autor: 'Osvaldo Vieira', TituloObra: 'Cárcere Mental', imagem: Foto1 },
-  { id: 4, Autor: 'Osvaldo Vieira', TituloObra: 'Cárcere Mental', imagem: Foto1 },
-  { id: 5, Autor: 'Osvaldo Vieira', TituloObra: 'Cárcere Mental', imagem: Foto1 },
-  { id: 6, Autor: 'Osvaldo Vieira', TituloObra: 'Cárcere Mental', imagem: Foto1 },
-]
+// TODO (API): trocar por GET /api/obras/destaques (obras escolhidas pela
+// curadoria da semana). Por agora, as mais vistas do mock do Explorar.
+const DESTAQUES = [...mockObras].sort((a, b) => b.views - a.views).slice(0, 10);
 
-// Duplicado de propósito: é o que permite o loop do carrossel
-// (ver a animação "rolar" no CSS — desliza exatamente 50%, que é o
-// comprimento de UMA cópia da lista, e depois recomeça sem se notar o corte)
-const ObrasDuplicadas = [...Obras, ...Obras]
-
+// O carrossel desliza -50%: a lista é duplicada para o loop não ter corte.
+// A 2.ª cópia fica "inert" (sem foco/cliques) e escondida dos leitores de
+// ecrã, para não haver links repetidos.
 function ObrasDestaque() {
   return (
     <section className={styles.secao}>
       <div className={styles.cabecalho}>
-        <span className={styles.etiqueta}>Selecionadas esta semana</span>
-        <h2>Obras em destaque</h2>
+        <div>
+          <span className={styles.etiqueta}>Selecionadas esta semana</span>
+          <h2>Obras em destaque</h2>
+        </div>
+        <Link to="/explorar" className={styles.verTodas}>
+          Ver todas <FaArrowRight aria-hidden="true" />
+        </Link>
       </div>
 
       <div className={styles.pista}>
         <div className={styles.trilho}>
-          {ObrasDuplicadas.map((obra, index) => (
-            <div className={styles.cartao} key={`${obra.id}-${index}`}>
-              <div className={styles.fotoWrapper}>
-                <img
-                  src={obra.imagem}
-                  alt={obra.TituloObra}
-                  className={styles.foto}
-                  loading="lazy"
-                />
-              </div>
-              <div className={styles.info}>
-                <h3>{obra.TituloObra}</h3>
-                <p className={styles.cargo}>{obra.Autor}</p>
-              </div>
+          {DESTAQUES.map((obra) => (
+            <div className={styles.item} key={obra.id}>
+              <CardObra obra={obra} />
+            </div>
+          ))}
+          {DESTAQUES.map((obra) => (
+            <div
+              className={styles.item}
+              key={`copia-${obra.id}`}
+              aria-hidden="true"
+              ref={(el) => el && el.setAttribute("inert", "")}
+            >
+              <CardObra obra={obra} />
             </div>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }
 
-export default ObrasDestaque
+export default ObrasDestaque;
