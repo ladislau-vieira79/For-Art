@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/For-Art/static/css/main.b2198c64.css",
-    "main.js": "/For-Art/static/js/main.fd4adab3.js",
+    "main.css": "/For-Art/static/css/main.e3861e9b.css",
+    "main.js": "/For-Art/static/js/main.0181d7b6.js",
     "static/js/453.21dc46a3.chunk.js": "/For-Art/static/js/453.21dc46a3.chunk.js",
     "static/media/Foto3.png": "/For-Art/static/media/Foto3.15250bbe382eaef4a6af.png",
     "static/media/Foto2.png": "/For-Art/static/media/Foto2.82bc850107111869a5a6.png",
@@ -12,12 +12,12 @@
     "static/media/Logo02.png": "/For-Art/static/media/Logo02.fa0c66579d05a0defd40.png",
     "static/media/Logo.png": "/For-Art/static/media/Logo.fb013a7e05a52510bc0d.png",
     "index.html": "/For-Art/index.html",
-    "main.b2198c64.css.map": "/For-Art/static/css/main.b2198c64.css.map",
-    "main.fd4adab3.js.map": "/For-Art/static/js/main.fd4adab3.js.map",
+    "main.e3861e9b.css.map": "/For-Art/static/css/main.e3861e9b.css.map",
+    "main.0181d7b6.js.map": "/For-Art/static/js/main.0181d7b6.js.map",
     "453.21dc46a3.chunk.js.map": "/For-Art/static/js/453.21dc46a3.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.b2198c64.css",
-    "static/js/main.fd4adab3.js"
+    "static/css/main.e3861e9b.css",
+    "static/js/main.0181d7b6.js"
   ]
 }
