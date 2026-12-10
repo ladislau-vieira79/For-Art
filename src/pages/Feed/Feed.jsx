@@ -2,10 +2,10 @@
 import { Fragment, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaFire } from "react-icons/fa";
-import PostCard from "../../pages/Feed/PostCard/PostCard";
+import PostCard from "./PostCard/PostCard";
 import ArtistaDaSemana from "../../components/Descobrir/artistaDaSemana";
 import NovosTalentos from "../../components/Descobrir/novosTalentos";
-import Stories from "../../components/Stories/stories"
+import ExposicoesDestaque from "../../components/Exposicoes/exposicoesDestaque";
 import { mockPosts, mockTopSemana, mockSugestoes } from "./Mockfeed";
 import style from "./Feed.module.css";
 import { formatarNumero } from "../../utils/formatar";
@@ -27,7 +27,6 @@ function Feed() {
 
   return (
     <div className={style.layout}>
-      
       {/* ===== Feed central ===== */}
       <main className={style.feed}>
         {/* Top artistas em carrossel — só visível em mobile/tablet */}
@@ -58,6 +57,7 @@ function Feed() {
             {i === Math.min(1, mockPosts.length - 1) && (
               <NovosTalentos variante="feed" />
             )}
+            {i === Math.min(3, mockPosts.length - 1) && <ExposicoesDestaque />}
           </Fragment>
         ))}
       </main>
