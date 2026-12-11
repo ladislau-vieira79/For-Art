@@ -1,0 +1,481 @@
+/* reset local: não depende do CSS global do projeto */
+.raiz,
+.raiz *,
+.raiz *::before,
+.raiz *::after {
+  box-sizing: border-box;
+}
+
+.raiz {
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* ===== Cabeçalho ===== */
+.hero {
+  background:
+    radial-gradient(900px 300px at 85% -10%, rgba(21, 94, 239, 0.45), transparent 70%),
+    linear-gradient(135deg, #020b24 0%, #0b2a6b 100%);
+  color: #ffffff;
+  padding: 56px 64px 64px;
+}
+
+.heroInterior {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 184, 0, 0.14);
+  color: #ffb800;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.titulo {
+  margin: 16px 0 10px;
+  max-width: 760px;
+  font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.subtitulo {
+  margin: 0 0 28px;
+  max-width: 620px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.busca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 640px;
+  height: 56px;
+  padding: 0 14px 0 20px;
+  background: #ffffff;
+  border-radius: 999px;
+  color: #6b7280;
+  box-shadow: 0 12px 30px rgba(2, 11, 36, 0.35);
+}
+
+.busca:focus-within {
+  box-shadow: 0 0 0 3px rgba(255, 184, 0, 0.7), 0 12px 30px rgba(2, 11, 36, 0.35);
+}
+
+.busca input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #171717;
+}
+
+.limparBusca {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #f0f0f0;
+  color: #555555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.limparBusca:hover {
+  background: #e5e7eb;
+}
+
+/* ===== Conteúdo ===== */
+.pagina {
+  max-width: 1408px; /* 1280 de conteúdo + 2×64 de margem: alinha com o cabeçalho */
+  margin: 0 auto;
+  padding: 32px 64px 80px;
+}
+
+/* chips de categoria */
+.chips {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 18px;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #171717;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.chip:hover {
+  border-color: #155eef;
+  color: #155eef;
+}
+
+.chipAtivo,
+.chipAtivo:hover {
+  background: #155eef;
+  border-color: #155eef;
+  color: #ffffff;
+}
+
+.chipNum {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #f0f3fa;
+  color: #555555;
+  font-size: 11.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chipAtivo .chipNum {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* barra de filtros + ordenação */
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  background: #ffffff;
+  border: 1px solid #ececec;
+  border-radius: 16px;
+}
+
+.filtros {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filtrosRotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #171717;
+}
+
+.filtro {
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #f9fafb;
+  color: #171717;
+  font-family: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.filtro:hover {
+  border-color: #c7d3ee;
+}
+
+.filtro:focus-visible {
+  outline: 3px solid rgba(21, 94, 239, 0.35);
+  outline-offset: 1px;
+}
+
+.filtroAtivo {
+  border-color: #155eef;
+  background: #eef3ff;
+  color: #0b3b91;
+  font-weight: 600;
+}
+
+.limpar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #e11d48;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.limpar:hover {
+  background: #fff1f3;
+}
+
+.ordenacao {
+  display: inline-flex;
+  padding: 4px;
+  background: #f0f3fa;
+  border-radius: 999px;
+}
+
+.aba {
+  height: 34px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #555555;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.aba:hover {
+  color: #171717;
+}
+
+.abaAtiva,
+.abaAtiva:hover {
+  background: #ffffff;
+  color: #155eef;
+  box-shadow: 0 1px 4px rgba(2, 11, 36, 0.12);
+}
+
+.contagem {
+  margin: 0 0 18px;
+  color: #555555;
+  font-size: 14px;
+}
+
+.contagem strong {
+  color: #171717;
+}
+
+/* ===== Grelha ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* ===== Estado vazio ===== */
+.vazio {
+  padding: 64px 24px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px dashed #d1d5db;
+  border-radius: 18px;
+  color: #6b7280;
+}
+
+.vazio svg {
+  font-size: 2.6rem;
+  color: #9ca3af;
+}
+
+.vazio h2 {
+  margin: 14px 0 6px;
+  font-size: 1.2rem;
+  color: #171717;
+}
+
+.vazio p {
+  margin: 0 0 20px;
+}
+
+.btnVazio {
+  height: 44px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 999px;
+  background: #155eef;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnVazio:hover {
+  background: #0b3b91;
+}
+
+/* ===== Carregar mais ===== */
+.maisBox {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.maisTexto {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13.5px;
+}
+
+.carregarMais {
+  height: 48px;
+  padding: 0 32px;
+  border: 1.5px solid #155eef;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #155eef;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.carregarMais:hover {
+  background: #155eef;
+  color: #ffffff;
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 44px 32px 52px;
+  }
+
+  .pagina {
+    padding: 28px 32px 64px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 640px) {
+  .hero {
+    padding: 32px 16px 36px;
+  }
+
+  .subtitulo {
+    font-size: 0.93rem;
+    margin-bottom: 22px;
+  }
+
+  .busca {
+    height: 50px;
+  }
+
+  .pagina {
+    padding: 20px 16px 48px;
+  }
+
+  /* chips: rolam para o lado sem cortar na margem do ecrã */
+  .chips {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+
+  .barra {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  /* filtros numa só linha com scroll lateral */
+  .filtros {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    scrollbar-width: none;
+  }
+
+  .filtros::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filtrosRotulo {
+    display: none;
+  }
+
+  .filtro,
+  .limpar {
+    flex: 0 0 auto;
+  }
+
+  .ordenacao {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ordenacao::-webkit-scrollbar {
+    display: none;
+  }
+
+  .aba {
+    flex: 1 0 auto;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  /* 1 curso por linha: tem mais informação que uma obra */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+/* ===== Atalho "Publicar curso" no cabeçalho ===== */
+.publicar {
+  margin: 18px 0 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.92rem;
+}
+
+.publicarLink {
+  color: #ffb800;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.publicarLink:hover {
+  color: #ffd05a;
+}

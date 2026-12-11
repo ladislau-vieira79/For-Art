@@ -5,21 +5,24 @@ import style from "./NavBar.module.css";
 import {
   FaUser,
   FaBars,
-  FaTimes,
+  FaArrowLeft,
   FaPlus,
   FaBell,
   FaRegComment,
   FaSignOutAlt,
 } from "react-icons/fa";
+import { FiHome, FiImage, FiCompass, FiUsers, FiInfo, FiBookOpen } from "react-icons/fi";
+import MenuLateral from "../menuLateral/menuLateral";
 import { NavBarContext } from "./NavBarContext";
 import { mockUsuario } from "./mockSessao";
 
 const LINKS = [
-  { label: "Feed", to: "/feed" },
-  { label: "Galerias", to: "/galerias" },
-  { label: "Explorar", to: "/explorar" },
-  { label: "Artistas", to: "/artistas" },
-  { label: "Sobre nós", to: "/sobre" },
+  { label: "Feed", to: "/feed", icone: <FiHome /> },
+  { label: "Galerias", to: "/galerias", icone: <FiImage /> },
+  { label: "Explorar", to: "/explorar", icone: <FiCompass /> },
+  { label: "Artistas", to: "/artistas", icone: <FiUsers /> },
+  { label: "Cursos", to: "/cursos", icone: <FiBookOpen /> },
+  { label: "Sobre nós", to: "/sobre", icone: <FiInfo /> },
 ];
 
 function getIniciais(nome = "") {
@@ -37,6 +40,8 @@ function NavBar({ global = false }) {
   const [isOpen, setIsOpen] = useState(false);
   const [menuAberto, setMenuAberto] = useState(false);
   const menuRef = useRef(null);
+  const navRef = useRef(null);
+  const hamburgerRef = useRef(null);
 
   // fecha o menu do avatar ao clicar fora ou com Esc
   useEffect(() => {
@@ -69,21 +74,22 @@ function NavBar({ global = false }) {
   }
 
   return (
-    <nav className={style.Container} aria-label="Navegação principal">
+    <nav className={style.Container} aria-label="Navegação principal" ref={navRef}>
       <button
+        ref={hamburgerRef}
         className={style.hamburger}
         onClick={() => setIsOpen((o) => !o)}
         aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
         aria-expanded={isOpen}
       >
-        {isOpen ? <FaTimes /> : <FaBars />}
+        {isOpen ? <FaArrowLeft /> : <FaBars />}
       </button>
 
       <Link to="/" className={style.logoLink} onClick={closeMenu}>
         <img className={style.imag} src={Logo} alt="For Art" />
       </Link>
 
-      <ul className={`${style.Navbar_links} ${isOpen ? style.open : ""}`}>
+      <ul className={style.Navbar_links}>
         {LINKS.map((link) => (
           <li key={link.to}>
             <NavLink
@@ -98,6 +104,15 @@ function NavBar({ global = false }) {
           </li>
         ))}
       </ul>
+
+      {/* Menu lateral (só mobile/tablet) */}
+      <MenuLateral
+        aberto={isOpen}
+        aoFechar={closeMenu}
+        links={LINKS}
+        ancoraRef={navRef}
+        gatilhoRef={hamburgerRef}
+      />
 
       {/* ===== Ações (desktop) ===== */}
       <div className={style.acoes}>

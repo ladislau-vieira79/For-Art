@@ -2,10 +2,11 @@
 import { Fragment, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaFire } from "react-icons/fa";
-import PostCard from "./PostCard/PostCard";
+import PostCard from "../Feed/PostCard/PostCard";
 import ArtistaDaSemana from "../../components/Descobrir/artistaDaSemana";
 import NovosTalentos from "../../components/Descobrir/novosTalentos";
 import ExposicoesDestaque from "../../components/Exposicoes/exposicoesDestaque";
+import CursosNoFeed from "../../components/Cursos/cursoNoFeed";
 import { mockPosts, mockTopSemana, mockSugestoes } from "./Mockfeed";
 import style from "./Feed.module.css";
 import { formatarNumero } from "../../utils/formatar";
@@ -58,6 +59,7 @@ function Feed() {
               <NovosTalentos variante="feed" />
             )}
             {i === Math.min(3, mockPosts.length - 1) && <ExposicoesDestaque />}
+            {i === Math.min(5, mockPosts.length - 1) && <CursosNoFeed />}
           </Fragment>
         ))}
       </main>

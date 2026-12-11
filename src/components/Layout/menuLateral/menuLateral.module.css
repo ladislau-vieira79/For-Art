@@ -1,0 +1,138 @@
+/* reset local: não depende do CSS global do projeto */
+.raiz,
+.raiz *,
+.raiz *::before,
+.raiz *::after {
+  box-sizing: border-box;
+}
+
+/* Em desktop o menu lateral não existe (lá a barra tem os links na linha) */
+.raiz {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .raiz {
+    display: block;
+    position: fixed;
+    top: var(--topo, 72px);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60; /* acima da barra inferior e da NavBar */
+    pointer-events: none;
+    visibility: hidden;
+    transition: visibility 0s linear 0.28s; /* só esconde depois da animação */
+  }
+
+  .raiz.aberto {
+    pointer-events: auto;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* fundo escurecido */
+  .fundo {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    transition: opacity 0.28s ease;
+  }
+
+  .aberto .fundo {
+    opacity: 1;
+  }
+
+  /* gaveta */
+  .painel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 65%;
+    min-width: 250px;
+    max-width: 340px;
+    padding: 8px 0 24px;
+    background: #fafafa;
+    box-shadow: 8px 0 28px rgba(2, 11, 36, 0.18);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(-100%);
+    transition: transform 0.28s ease;
+  }
+
+  .aberto .painel {
+    transform: translateX(0);
+  }
+
+  .painel ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    height: 64px;
+    padding: 0 24px;
+    color: #155eef;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease;
+  }
+
+  .item:hover,
+  .item:active {
+    background: #eef3ff;
+  }
+
+  .item:focus-visible {
+    outline: 3px solid rgba(21, 94, 239, 0.45);
+    outline-offset: -3px;
+  }
+
+  .icone {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    font-size: 1.55rem;
+    color: #6b7280;
+  }
+
+  /* página atual */
+  .ativo {
+    background: #eaf0ff;
+    color: #0b3b91;
+  }
+
+  .ativo .icone {
+    color: #155eef;
+  }
+
+  .ativo::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: #155eef;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fundo,
+  .painel,
+  .raiz {
+    transition: none;
+  }
+}

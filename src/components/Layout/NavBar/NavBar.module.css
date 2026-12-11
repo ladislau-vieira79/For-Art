@@ -23,7 +23,7 @@
 
 .logoLink {
   grid-area: logo;
-  justify-self: start;
+  justify-self: end;
   display: flex;
   align-items: center;
 }
@@ -206,13 +206,14 @@
 
 .Navbar_links {
   grid-area: links;
-  justify-self: end;
+  justify-self: start;
+  margin-left: 2.5em !important;
   display: flex;
   gap: 1.8em;
   list-style: none;
   align-items: center;
   margin: 0;
-  padding: 12px;
+  padding: 0;
 }
 
 .links {
@@ -290,46 +291,9 @@
     font-size: 18px;
   }
 
-  /* os links deixam de estar na linha do nav e passam a
-     dropdown flutuante por baixo, sem empurrar o resto do layout */
+  /* em mobile/tablet os links vivem no menu lateral (MenuLateral) */
   .Navbar_links {
-    margin-left: 0 !important;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    max-height: 0;
-    overflow: hidden;
-    background: #ffffff;
-    box-shadow: 0 8px 16px rgba(2, 11, 36, 0.08);
-    transition: max-height 0.25s ease;
-  }
-
-  .Navbar_links.open {
-    max-height: 320px;
-  }
-
-  .Navbar_links li {
-    width: 100%;
-  }
-
-  .links {
-    display: block;
-    width: 100%;
-    padding: 14px 1.2em;
-    border-bottom: 1px solid #f0f0f0;
-  }
-
-  .links:hover {
-    border-bottom: 1px solid #ffb800;
-  }
-
-  .active {
-    border-bottom: 1px solid #155eef;
-    background: #f5f8ff;
+    display: none;
   }
 }
 

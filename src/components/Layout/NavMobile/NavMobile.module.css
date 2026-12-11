@@ -1,5 +1,4 @@
 
-/* Por padrão (desktop) esta barra não existe */
 /* reset local: não depende do CSS global do projeto */
 .Container,
 .Container *,
@@ -77,55 +76,5 @@
   .button_navbar:hover {
     background: #155eef;
     color: #ffffff;
-  }
-
-  /* ---- Dropdown de links (abre por baixo da barra) ---- */
-  .Navbar_links {
-    grid-column: 1 / -1;
-    list-style: none;
-    margin: 0;
-    padding: 0 1.2em;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: #ffffff;
-    border-bottom: 1px solid #e5e7eb;
-    box-shadow: 0 16px 28px rgba(2, 11, 36, 0.1);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    pointer-events: none;
-    transition: max-height 0.25s ease, opacity 0.2s ease, padding 0.25s ease;
-  }
-
-  .Navbar_links.open {
-    max-height: 260px;
-    opacity: 1;
-    padding: 10px 1.2em 18px;
-    pointer-events: auto;
-  }
-
-  .links {
-    display: block;
-    padding: 12px 8px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #171717;
-    text-decoration: none;
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-
-  .links:hover {
-    background: #f5f5f5;
-  }
-
-  .active {
-    color: #155eef;
   }
 }

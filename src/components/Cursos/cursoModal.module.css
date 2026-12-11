@@ -1,0 +1,415 @@
+/* reset local: não depende do CSS global do projeto */
+.fundo,
+.fundo *,
+.fundo *::before,
+.fundo *::after {
+  box-sizing: border-box;
+}
+
+.fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 11, 36, 0.78);
+  backdrop-filter: blur(4px);
+  animation: aparecer 0.2s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.janela {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: min(90vh, 780px);
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  animation: subir 0.25s ease;
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.fechar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(2, 11, 36, 0.7);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.fechar:hover {
+  background: #155eef;
+}
+
+.fechar:focus-visible,
+.btn:focus-visible,
+.btnSec:focus-visible {
+  outline: 3px solid #ffb800;
+  outline-offset: 2px;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.capa {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  background: #e9edf5;
+}
+
+.capa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.categoria {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0b3b91;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.conteudo {
+  padding: 22px 26px 26px;
+}
+
+.instrutor {
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tipo {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #eef3ff;
+  color: #155eef;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.instrutor a {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #155eef;
+  text-decoration: none;
+}
+
+.instrutor a:hover {
+  text-decoration: underline;
+}
+
+.conteudo h2 {
+  margin: 0 0 10px;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #171717;
+}
+
+.descricao {
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #555555;
+}
+
+.fatos {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fatos li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #f7f8fb;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #171717;
+}
+
+.fatos svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: #155eef;
+}
+
+.fatos small {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.conteudo h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #171717;
+}
+
+.aprender {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aprender li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #333333;
+}
+
+.aprender svg {
+  flex: 0 0 auto;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: #16a34a;
+}
+
+.materiais {
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff8e5;
+  font-size: 0.88rem;
+  color: #6b4a00;
+}
+
+.materiais svg {
+  flex: 0 0 auto;
+  color: #ffb800;
+}
+
+.vagas {
+  padding: 14px;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+}
+
+.vagasTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+  color: #555555;
+}
+
+.vagasTopo svg {
+  margin-right: 6px;
+}
+
+.vagasTopo strong {
+  color: #171717;
+}
+
+.vagasPoucas {
+  color: #ff6b00 !important;
+}
+
+.barra {
+  height: 8px;
+  border-radius: 999px;
+  background: #eef0f4;
+  overflow: hidden;
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #155eef, #ffb800);
+}
+
+/* ===== Rodapé fixo com preço e botões ===== */
+.rodape {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: #ffffff;
+  border-top: 1px solid #ececec;
+}
+
+.precoBox {
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.precoBox small {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.precoBox strong {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #ff6b00;
+  white-space: nowrap;
+}
+
+.precoBox .gratis {
+  color: #16a34a;
+}
+
+.btn,
+.btnSec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn {
+  border: none;
+  background: #155eef;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(21, 94, 239, 0.3);
+}
+
+.btn:hover:not(:disabled) {
+  background: #0b3b91;
+}
+
+.btn:disabled {
+  background: #c7d3ee;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btnFeito:disabled {
+  background: #16a34a;
+  color: #ffffff;
+  cursor: default;
+}
+
+.btnSec {
+  border: 1.5px solid #155eef;
+  background: #ffffff;
+  color: #155eef;
+}
+
+.btnSec:hover {
+  background: #155eef;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fundo,
+  .janela {
+    animation: none;
+  }
+}
+
+/* ===== Mobile: ecrã inteiro ===== */
+@media (max-width: 640px) {
+  .fundo {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .janela {
+    max-width: none;
+    max-height: none;
+    height: 100dvh;
+    border-radius: 0;
+  }
+
+  .conteudo {
+    padding: 18px 18px 22px;
+  }
+
+  .conteudo h2 {
+    font-size: 1.3rem;
+  }
+
+  .fatos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rodape {
+    flex-wrap: wrap;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .btn {
+    flex: 1 1 auto;
+  }
+
+  .btnSec {
+    padding: 0 16px;
+  }
+}
