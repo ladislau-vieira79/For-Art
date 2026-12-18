@@ -1,0 +1,187 @@
+.secao,
+.secao *,
+.secao *::before,
+.secao *::after,
+.compacto,
+.compacto *,
+.compacto *::before,
+.compacto *::after { box-sizing: border-box; }
+
+.secao { display: block; }
+
+/* ===== cabeçalho: ícone · título · seta ===== */
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.iconeTitulo { flex: 0 0 auto; color: #ff6b00; font-size: 1.1rem; }
+
+.cabecalho h2 {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: #171717;
+}
+
+.verTodos {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: #155eef;
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.verTodos:hover { background: #fff1e6; transform: translateX(2px); }
+.verTodos:focus-visible { outline: 2px solid #155eef; outline-offset: 2px; }
+
+.lista, .compacto { display: flex; flex-direction: column; gap: 10px; }
+
+/* ===== linha do ranking ===== */
+.linha {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 96px;
+  padding: 12px 16px 12px 8px;
+  background: #fff;
+  border: 1px solid #e0e3ea;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.linha:hover { border-color: #155eef; box-shadow: 0 4px 16px rgba(255, 107, 0, 0.1); }
+.linha:focus-visible { outline: 2px solid #155eef; outline-offset: 2px; }
+
+.posicao {
+  flex: 0 0 64px;
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #155eef;
+  font-variant-numeric: tabular-nums;
+}
+
+.avatar {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #155eef, #0b3b91);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+
+.nomeLinha { display: flex; align-items: center; gap: 6px; min-width: 0; }
+
+.nome {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #171717;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.selo { flex: 0 0 auto; color: #155eef; font-size: 0.95rem; }
+
+.handle {
+  font-size: 0.8rem;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.variacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+.sobe { color: #1a9b52; }
+.desce { color: #ff5a3c; }
+
+.seta { flex: 0 0 auto; color: #222; font-size: 1.15rem; }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ===== versão compacta (usada no modal) ===== */
+.compacto .linha { min-height: 84px; }
+
+/* ===== coluna lateral do desktop (300px): tudo um pouco mais pequeno ===== */
+.lateral {
+  padding: 14px 12px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+}
+.lateral .cabecalho { gap: 8px; }
+.lateral .cabecalho h2 { font-size: 0.86rem; white-space: nowrap; }
+.lateral .iconeTitulo { font-size: 1rem; }
+.lateral .verTodos { width: 32px; height: 32px; margin-right: -6px; }
+.lateral .lista { gap: 8px; }
+.lateral .linha { min-height: 68px; gap: 8px; padding: 8px 8px 8px 2px; }
+.lateral .posicao { flex-basis: 30px; font-size: 1.7rem; }
+.lateral .avatar { flex-basis: 42px; width: 42px; height: 42px; font-size: 0.8rem; }
+.lateral .nome { font-size: 0.86rem; }
+.lateral .selo { font-size: 0.8rem; }
+.lateral .handle { font-size: 0.72rem; }
+.lateral .variacao { margin-top: 1px; font-size: 0.7rem; }
+.lateral .seta { display: none; }
+
+/* ===== no Feed (centro): só tablet e mobile ===== */
+.noFeed { display: none; }
+
+@media (max-width: 1024px) {
+  .noFeed { display: block; margin: 0 16px 16px; width: auto; }
+}
+
+@media (max-width: 640px) {
+  .noFeed { margin: 0 12px 14px; }
+  .linha { min-height: 88px; gap: 10px; padding-right: 12px; }
+  .posicao { flex-basis: 48px; font-size: 2.3rem; }
+  .avatar { flex-basis: 56px; width: 56px; height: 56px; }
+}
+
+@media (max-width: 340px) {
+  .posicao { flex-basis: 38px; font-size: 1.9rem; }
+  .avatar { flex-basis: 48px; width: 48px; height: 48px; }
+  .linha { gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linha, .verTodos { transition: none; }
+  .verTodos:hover { transform: none; }
+}

@@ -1,0 +1,104 @@
+.fundo,
+.fundo *,
+.fundo *::before,
+.fundo *::after { box-sizing: border-box; }
+
+.fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 11, 36, 0.62);
+  backdrop-filter: blur(3px);
+  animation: aparecer 0.18s ease;
+}
+
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes subir { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.janela {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  height: min(86vh, 760px);
+  background: #f7f8fa;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(2, 11, 36, 0.35);
+  animation: subir 0.22s ease;
+}
+
+.pega { display: none; }
+
+.topo {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 14px;
+  background: #fff;
+  border-bottom: 1px solid #eceef3;
+}
+.topo h2 { margin: 0; font-size: 1.1rem; color: #171717; }
+.topo p { margin: 4px 0 0; font-size: 0.82rem; color: #777; }
+
+.fechar {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #f2f3f6;
+  color: #444;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fechar:hover { background: #e4e7ee; }
+.fechar:focus-visible { outline: 2px solid #155eef; outline-offset: 2px; }
+
+.lista {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 14px 16px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 640px) {
+  .fundo { padding: 0; align-items: flex-end; }
+
+  .janela {
+    max-width: none;
+    height: 88dvh;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .pega {
+    display: block;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 4px;
+    margin: 8px auto 0;
+    border-radius: 999px;
+    background: #d3d6de;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+
+  .topo { padding: 20px 16px 12px; }
+  .lista { padding: 12px 12px calc(16px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fundo, .janela { animation: none; }
+}

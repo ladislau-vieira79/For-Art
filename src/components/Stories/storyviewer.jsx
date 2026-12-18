@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaTimes, FaTag } from "react-icons/fa";
 import AvatarStory from "./avatarStory";
@@ -14,6 +14,15 @@ function StoryViewer({ fila, inicio, aoVer, aoFechar }) {
   const [a, setA] = useState(inicio); // artista
   const [s, setS] = useState(0); // story do artista
   const [pausado, setPausado] = useState(false);
+
+  const fecharRef = useRef(null);
+
+  // foco no botão "fechar" ao abrir e devolve-o ao sítio de onde veio
+  useEffect(() => {
+    const origem = document.activeElement;
+    fecharRef.current?.focus();
+    return () => origem?.focus?.();
+  }, []);
 
   const artista = fila[a];
   const story = artista.stories[s];
@@ -85,7 +94,7 @@ function StoryViewer({ fila, inicio, aoVer, aoFechar }) {
               <small>{story.hora}</small>
             </span>
           </Link>
-          <button className={style.fechar} onClick={aoFechar} aria-label="Fechar story">
+          <button ref={fecharRef} className={style.fechar} onClick={aoFechar} aria-label="Fechar story">
             <FaTimes />
           </button>
         </header>

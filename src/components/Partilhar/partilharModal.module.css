@@ -1,0 +1,206 @@
+.fundo,
+.fundo *,
+.fundo *::before,
+.fundo *::after { box-sizing: border-box; }
+
+.fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 11, 36, 0.62);
+  backdrop-filter: blur(3px);
+  animation: aparecer 0.18s ease;
+}
+
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes subir { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.janela {
+  width: 100%;
+  max-width: 460px;
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(2, 11, 36, 0.35);
+  animation: subir 0.22s ease;
+}
+
+.pega { display: none; }
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid #eceef3;
+}
+.topo h2 { margin: 0; font-size: 1.05rem; color: #171717; }
+
+.fechar {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #f2f3f6;
+  color: #444;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fechar:hover { background: #e4e7ee; }
+
+.fechar:focus-visible,
+.rede:focus-visible,
+.copiar:focus-visible,
+.linkCaixa input:focus-visible {
+  outline: 2px solid #155eef;
+  outline-offset: 2px;
+}
+
+.corpo { padding: 18px; }
+
+.resumo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #eceef3;
+  border-radius: 12px;
+  background: #fafbfc;
+}
+.resumo img {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #e9edf5;
+}
+.resumo div { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.resumo strong {
+  font-size: 0.92rem;
+  color: #171717;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.resumo span { font-size: 0.8rem; color: #777; }
+
+.redes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rede {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 4px;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  color: #333;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.rede:hover { background: #f3f5f9; }
+
+.redeIcone {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.linkCaixa {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border: 1.5px solid #dcdfe6;
+  border-radius: 12px;
+  background: #fafbfc;
+}
+.linkCaixa input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 8px;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 16px; /* evita o zoom automático no iPhone */
+  color: #555;
+  text-overflow: ellipsis;
+}
+
+.copiar {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 9px;
+  background: #155eef;
+  color: #fff;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.copiar:hover { background: #0b3b91; }
+.copiado { background: #1a9b52; }
+.copiado:hover { background: #1a9b52; }
+
+.aviso { min-height: 1.2em; margin: 8px 2px 0; font-size: 0.8rem; color: #1a9b52; }
+
+/* ===== Mobile: painel que sobe de baixo ===== */
+@media (max-width: 640px) {
+  .fundo { padding: 0; align-items: flex-end; }
+
+  .janela {
+    max-width: none;
+    border-radius: 20px 20px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .pega {
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 8px auto 0;
+    border-radius: 999px;
+    background: #d3d6de;
+  }
+
+  .topo { padding: 10px 16px 12px; }
+  .corpo { padding: 16px; }
+}
+
+@media (max-width: 340px) {
+  .redes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fundo, .janela { animation: none; }
+}

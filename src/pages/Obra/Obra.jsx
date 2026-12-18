@@ -11,9 +11,10 @@ import {
   FaMapMarkerAlt,
   FaArrowLeft,
 } from "react-icons/fa";
+import NavBar from "../../components/Layout/NavBar/NavBar";
+
 import { obterObra, obterOutrasObras } from "./MockObra";
 import style from "./Obra.module.css";
-import { formatarNumero } from "../../utils/formatar";
 
 // Rota: <Route path="/obra/:id" element={<Obra />} />
 // O :id vem do card clicado (perfil do artista, perfil da galeria, feed...).
@@ -24,7 +25,8 @@ function getIniciais(nome = "") {
 }
 
 function formatarPreco(precoKz) {
-  return `Kz ${formatarNumero(precoKz)}`;
+  if (precoKz == null) return "Sob consulta";
+  return `Kz ${precoKz.toLocaleString("pt-PT")}`;
 }
 
 function Obra() {
@@ -57,25 +59,26 @@ function Obra() {
   if (!obra) {
     return (
       <>
-       
+        <NavBar />
         <main className={style.pagina}>
           <p className={style.vazio}>
             Obra não encontrada. <Link to="/explorar">Explorar obras</Link>
           </p>
         </main>
-        
+        <Footer />
       </>
     );
   }
 
   const outras = obterOutrasObras(obra);
+  const artistaUrl = obra.artista.id ? `/artista/${obra.artista.id}` : "/artistas";
 
   return (
     <>
-      
+      <NavBar />
 
       <main className={style.pagina}>
-        <Link to={`/artista/${obra.artista.id}`} className={style.voltar}>
+        <Link to={artistaUrl} className={style.voltar}>
           <FaArrowLeft aria-hidden="true" /> Voltar ao artista
         </Link>
 
@@ -105,7 +108,7 @@ function Obra() {
             <span className={style.tecnicaTag}>{obra.tecnica}</span>
             <h1 className={style.titulo}>{obra.titulo}</h1>
 
-            <Link to={`/artista/${obra.artista.id}`} className={style.artistaLinha}>
+            <Link to={artistaUrl} className={style.artistaLinha}>
               <span className={style.avatar}>
                 {obra.artista.foto ? (
                   <img src={obra.artista.foto} alt={obra.artista.nome} />
@@ -208,7 +211,7 @@ function Obra() {
         )}
       </main>
 
-      
+     
     </>
   );
 }

@@ -412,7 +412,7 @@
 /* ===== Mobile ===== */
 @media (max-width: 640px) {
   .carousel {
-    height: 460px;
+    height: 440px;
   }
 
   .overlay {
@@ -460,6 +460,7 @@
 
   /* setas mais pequenas, no topo, para não taparem o texto */
   .seta {
+    display: none;
     top: 24px;
     width: 36px;
     height: 36px;

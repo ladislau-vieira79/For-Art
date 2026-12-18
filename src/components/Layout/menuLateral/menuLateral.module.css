@@ -55,7 +55,7 @@
     max-width: 340px;
     padding: 8px 0 24px;
     background: #fafafa;
-    box-shadow: 8px 0 28px rgba(2, 11, 36, 0.18);
+    
     overflow-y: auto;
     overscroll-behavior: contain;
     transform: translateX(-100%);

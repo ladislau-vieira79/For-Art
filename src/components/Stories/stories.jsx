@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { FaPlus } from "react-icons/fa";
 import { mockStories, euArtista } from "./mockStories";
 import AvatarStory from "./avatarStory";
@@ -61,16 +62,24 @@ function Stories({ podePublicar = true }) {
         ))}
       </section>
 
-      {aberto !== null && (
-        <StoryViewer
-          fila={fila}
-          inicio={aberto}
-          aoVer={marcarVisto}
-          aoFechar={() => setAberto(null)}
-        />
-      )}
+      {/* Portal: o ecrã inteiro fica por cima da NavBar e da barra inferior,
+          sem depender dos estilos do Feed. */}
+      {aberto !== null &&
+        createPortal(
+          <StoryViewer
+            fila={fila}
+            inicio={aberto}
+            aoVer={marcarVisto}
+            aoFechar={() => setAberto(null)}
+          />,
+          document.body
+        )}
 
-      {criar && <CriarStory aoPublicar={publicar} aoFechar={() => setCriar(false)} />}
+      {criar &&
+        createPortal(
+          <CriarStory aoPublicar={publicar} aoFechar={() => setCriar(false)} />,
+          document.body
+        )}
     </>
   );
 }

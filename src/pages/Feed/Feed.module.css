@@ -182,16 +182,15 @@
   }
 
   .topMobileLista {
-    display: flex;
-    gap: 16px;
-    overflow-x: auto;
-  }
+    display: block;
+    gap: 20px;
+
+     }
 
   .topMobileItem {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 10px;
     text-decoration: none;
     flex-shrink: 0;
   }

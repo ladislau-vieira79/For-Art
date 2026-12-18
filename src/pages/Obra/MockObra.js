@@ -4,6 +4,7 @@
 // A obra é encontrada nas MESMAS listas que os perfis usam (artistas e
 // galerias), por isso a obra em que o user clica é sempre a que aparece aqui.
 
+import { mockObras } from "../Explorar/mockObras";
 import { mockArtistas } from "../Artistas/mockArtistas";
 import { mockGalerias } from "../Galerias/Mockgalerias";
 import { obterPerfilArtista } from "../PerfilArtistas/mockperfilartistas";
@@ -18,7 +19,10 @@ const MATERIAIS = {
 };
 
 function montar(base, artista, extra = {}) {
-  const info = MATERIAIS[artista.tecnica] ?? MATERIAIS.Pintura;
+  const chave = Object.keys(MATERIAIS).find(
+    (k) => k.toLowerCase() === String(artista.tecnica).toLowerCase()
+  );
+  const info = MATERIAIS[chave] ?? MATERIAIS.Pintura;
   return {
     id: base.id,
     titulo: base.titulo,
@@ -64,6 +68,25 @@ export function obterObra(id) {
       const a = mockArtistas.find((x) => x.nome === o.artista) ?? mockArtistas[0];
       return montar(o, a, { galeria: { id: g.id, nome: g.nome } });
     }
+  }
+
+  // 3) obras do catálogo geral (Explorar, Feed, Home, Carrossel).
+  //    Têm ids 1–10, que não colidem com os dos perfis (≥ 101).
+  const c = mockObras.find((x) => x.id === n);
+  if (c) {
+    const a = mockArtistas.find((x) => x.nome === c.Nome_artista);
+    const artista = a ?? {
+      id: null, // artista sem perfil: a página liga à lista de artistas
+      nome: c.Nome_artista,
+      tecnica: c.Categoria_Artista,
+      Cidade: "—",
+      pais: c.Pais,
+      foto: null,
+    };
+    return montar(
+      { id: c.id, titulo: c.Titulo_obra, imagem: c.imagem, precoKz: c.precoNumero },
+      { ...artista, tecnica: a?.tecnica ?? c.Categoria_Artista, pais: a?.pais ?? c.Pais },
+    );
   }
 
   return null; // a página mostra "obra não encontrada"
