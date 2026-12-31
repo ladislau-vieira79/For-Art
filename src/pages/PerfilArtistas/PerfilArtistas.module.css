@@ -596,3 +596,42 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ===== VISTA DO DONO DO PERFIL ===== */
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.avisoDono {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding: 10px 16px;
+  background: #eef3ff; border: 1px solid #d6e2ff; border-radius: 12px;
+  color: #0b3b91; font-size: 0.82rem; font-weight: 600;
+}
+.avisoDono svg { flex-shrink: 0; color: #155eef; }
+
+.btnPrimario:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btnPrimario:focus-visible, .btnSecundario:focus-visible, .novaObra:focus-visible { outline: 3px solid #155eef; outline-offset: 2px; }
+
+.novaObra {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;
+  min-height: 220px; padding: 20px; border: 2px dashed #b9cdfb; border-radius: 16px; background: #f5f8ff;
+  color: #155eef; text-decoration: none; transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.novaObra:hover { background: #eaf1ff; border-color: #155eef; transform: translateY(-3px); }
+.novaObra strong { font-size: 0.92rem; color: #020b24; }
+.novaObra small { font-size: 0.76rem; color: #6b7280; }
+.novaObraIcone {
+  width: 48px; height: 48px; border-radius: 50%; background: #155eef; color: #fff;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(21, 94, 239, 0.3);
+}
+
+.textarea {
+  width: 100%; resize: vertical; padding: 12px 14px; border: 1.5px solid #d1d5db; border-radius: 12px;
+  font: inherit; font-size: 0.92rem; line-height: 1.6; color: #171717;
+}
+.textarea:focus { outline: none; border-color: #155eef; box-shadow: 0 0 0 3px rgba(21, 94, 239, 0.15); }
+.editarRodape { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.contador { margin-right: auto; font-size: 0.76rem; color: #6b7280; }
+
+@media (max-width: 640px) {
+  .avisoDono { margin: 12px 16px 0; font-size: 0.78rem; }
+  .novaObra { min-height: 160px; padding: 14px; }
+}

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Logo from "../../img/Logo.png";
 import style from "./NavMobile.module.css";
 import { FaBars, FaArrowLeft, FaRegComment } from "react-icons/fa";
-import { FiImage, FiCompass, FiUsers, FiInfo, FiBookOpen } from "react-icons/fi";
+import { FiImage, FiCompass, FiUsers, FiInfo, FiBookOpen, FiShoppingBag, FiCalendar } from "react-icons/fi";
 import MenuLateral from "../menuLateral/menuLateral";
 
 const LINKS = [
@@ -11,6 +11,8 @@ const LINKS = [
   { label: "Explorar", to: "/explorar", icone: <FiCompass /> },
   { label: "Artistas", to: "/artistas", icone: <FiUsers /> },
   { label: "Cursos", to: "/cursos", icone: <FiBookOpen /> },
+  { label: "Materiais", to: "/materiais", icone: <FiShoppingBag /> },   // <- nova
+  { label: "Eventos", to: "/eventos-noticias", icone: <FiCalendar /> },
   { label: "Sobre nós", to: "/sobre", icone: <FiInfo /> },
 ];
 

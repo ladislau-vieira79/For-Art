@@ -1,0 +1,43 @@
+.pagina, .pagina *, .pagina *::before, .pagina *::after { box-sizing: border-box; }
+.pagina { max-width: 1100px; margin: 0 auto; padding: 24px 32px 72px; }
+.avisoDono { margin: 0 0 16px; padding: 10px 16px; background: #eef3ff; border: 1px solid #d6e2ff; border-radius: 12px; color: #0b3b91; font-size: .82rem; font-weight: 600; }
+
+.cabecalho { display: flex; align-items: flex-start; gap: 24px; padding: 28px; background: #fff; border: 1px solid #e5e7eb; border-radius: 20px; }
+.logo { flex: 0 0 auto; width: 96px; height: 96px; border-radius: 22px; background: #020b24; color: #fff; font-size: 1.7rem; font-weight: 800; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.logo img { width: 100%; height: 100%; object-fit: cover; }
+.info { flex: 1 1 auto; min-width: 0; }
+.info h1 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; font-size: 1.6rem; font-weight: 800; color: #020b24; letter-spacing: -.4px; }
+.ok { color: #155eef; font-size: 1.1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .82rem; color: #555; }
+.meta span { display: inline-flex; align-items: center; gap: 6px; }
+.meta svg { color: #155eef; font-size: .8rem; }
+.descricao { margin: 14px 0 0; font-size: .92rem; line-height: 1.65; color: #374151; overflow-wrap: anywhere; }
+
+.botoes { display: flex; flex-direction: column; gap: 10px; flex: 0 0 auto; }
+.btnPrimario, .btnSecundario, .btnWhats { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 24px; border-radius: 22px; font: inherit; font-size: .85rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease; }
+.btnPrimario { background: #155eef; border: 1.5px solid #155eef; color: #fff; box-shadow: 0 4px 14px rgba(21,94,239,.3); }
+.btnWhats { background: #16a34a; border: 1.5px solid #16a34a; color: #fff; box-shadow: 0 4px 14px rgba(22,163,74,.3); }
+.btnSecundario { background: #fff; border: 1.5px solid #d1d5db; color: #171717; }
+.btnPrimario:hover, .btnWhats:hover { transform: translateY(-2px); }
+.btnSecundario:hover { border-color: #155eef; color: #155eef; }
+.btnPrimario:focus-visible, .btnSecundario:focus-visible, .btnWhats:focus-visible, .chip:focus-visible { outline: 3px solid #155eef; outline-offset: 2px; }
+
+.bloco { margin-top: 32px; }
+.bloco h2 { margin: 0 0 14px; font-size: 1.3rem; font-weight: 800; color: #020b24; }
+.chips { display: flex; gap: 8px; margin-bottom: 18px; overflow-x: auto; padding-bottom: 4px; }
+.chip { flex: 0 0 auto; height: 36px; padding: 0 16px; border-radius: 18px; border: 1.5px solid #d1d5db; background: #fff; color: #374151; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; transition: all .2s ease; }
+.chip:hover { border-color: #155eef; color: #155eef; }
+.chipAtivo, .chipAtivo:hover { background: #155eef; border-color: #155eef; color: #fff; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.vazio { text-align: center; color: #6b7280; padding: 48px 0; }
+
+@media (max-width: 860px) { .pagina { padding: 20px 20px 64px; } .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .pagina { padding: 12px 16px 56px; }
+  .cabecalho { flex-direction: column; align-items: center; text-align: center; padding: 22px 18px; }
+  .info h1, .meta { justify-content: center; }
+  .botoes { width: 100%; flex-direction: row; }
+  .botoes > * { flex: 1; padding: 0 12px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .pagina * { transition: none !important; } }

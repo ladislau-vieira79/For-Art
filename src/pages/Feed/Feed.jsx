@@ -3,10 +3,10 @@ import { Fragment, useState } from "react";
 import PostCard from "../../pages/Feed/PostCard/PostCard";
 import TopArtistas from "../../components/TopArtistas/TopArtistas";
 import Stories from "../../components/Stories/stories";
-import ArtistaDaSemana from "../../components/Descobrir/artistaDaSemana";
 import NovosTalentos from "../../components/Descobrir/novosTalentos";
-import ExposicoesDestaque from "../../components/Exposicoes/exposicoesDestaque";
+import EventosNoticias from "../../components/EventosNoticias/eventoNoticias";
 import CursosNoFeed from "../../components/Cursos/cursoNoFeed";
+import ObraDoMes from "../../components/ObraDoMes/ObraDoMes";
 import { mockPosts, mockSugestoes } from "./Mockfeed";
 import style from "./Feed.module.css";
 
@@ -32,12 +32,10 @@ function Feed() {
         {/* Stories no topo do Feed */}
         <Stories />
 
-        {/* Visibilidade para novos talentos (ponto 1): artista escolhido
-            por um curador logo no topo do Feed */}
-        <ArtistaDaSemana variante="feed" />
-
         {/* Top artistas da semana — tablet/mobile (no desktop fica na coluna da direita) */}
         <TopArtistas variante="feed" />
+
+        <ObraDoMes />
 
         {mockPosts.map((post, i) => (
           <Fragment key={post.id}>
@@ -46,7 +44,9 @@ function Feed() {
             {i === Math.min(1, mockPosts.length - 1) && (
               <NovosTalentos variante="feed" />
             )}
-            {i === Math.min(3, mockPosts.length - 1) && <ExposicoesDestaque />}
+
+             <EventosNoticias />
+
             {i === Math.min(5, mockPosts.length - 1) && <CursosNoFeed />}
           </Fragment>
         ))}

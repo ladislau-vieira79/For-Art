@@ -279,3 +279,17 @@
 @media (prefers-reduced-motion: reduce) {
   .fundo, .janela { animation: none; }
 }
+
+/* ===== Nomes e avatares que levam ao perfil ===== */
+.avatarLink { text-decoration: none; color: inherit; transition: box-shadow 0.15s ease, transform 0.15s ease; }
+.avatarLink:hover { box-shadow: 0 0 0 2px #155eef; transform: scale(1.04); }
+.avatarLink:focus-visible, .nomeLink:focus-visible { outline: 3px solid #155eef; outline-offset: 2px; border-radius: 4px; }
+.nomeLink { color: #171717; font-weight: 700; text-decoration: none; margin-right: 4px; }
+.nomeLink:hover { color: #155eef; text-decoration: underline; }
+
+.selo {
+  display: inline-block; margin-right: 4px; padding: 1px 7px; border-radius: 999px; vertical-align: 1px;
+  font-size: 0.66rem; font-weight: 700; line-height: 1.5;
+}
+.selo_colecionador { background: #fff4e0; color: #b45f00; }
+.selo_galeria { background: #eef3ff; color: #155eef; }

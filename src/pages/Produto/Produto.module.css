@@ -1,0 +1,54 @@
+.pagina, .pagina *, .pagina *::before, .pagina *::after { box-sizing: border-box; }
+.pagina { max-width: 1100px; margin: 0 auto; padding: 24px 32px 72px; }
+.migalhas { margin-bottom: 16px; font-size: .82rem; color: #6b7280; }
+.migalhas a { color: #155eef; text-decoration: none; font-weight: 600; }
+.migalhas a:hover { text-decoration: underline; }
+
+.topo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.imagem { position: relative; aspect-ratio: 1; border-radius: 20px; overflow: hidden; background: #e5e7eb; }
+.imagem img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.esgotado { position: absolute; top: 16px; left: 16px; padding: 6px 14px; border-radius: 999px; background: rgba(2,11,36,.85); color: #fff; font-size: .8rem; font-weight: 700; }
+
+.detalhes { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.categoria { align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #eef3ff; color: #155eef; font-size: .74rem; font-weight: 700; }
+.detalhes h1 { margin: 0; font-size: 1.7rem; line-height: 1.25; font-weight: 800; color: #020b24; letter-spacing: -.4px; overflow-wrap: anywhere; }
+.preco { margin: 0; font-size: 1.8rem; font-weight: 800; color: #020b24; }
+.estado { margin: 0; font-size: .85rem; font-weight: 700; }
+.estado[data-ok="true"] { color: #15803d; }
+.estado[data-ok="false"] { color: #b91c1c; }
+.descricao { margin: 4px 0 8px; font-size: .95rem; line-height: 1.7; color: #374151; overflow-wrap: anywhere; }
+
+.lojaCard { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; color: inherit; text-decoration: none; transition: border-color .2s ease; }
+.lojaCard:hover { border-color: #155eef; }
+.lojaCard:focus-visible, .btnPrimario:focus-visible, .btnSecundario:focus-visible, .btnWhats:focus-visible { outline: 3px solid #155eef; outline-offset: 2px; }
+.lojaIcone { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; background: #eef3ff; color: #155eef; display: flex; align-items: center; justify-content: center; }
+.lojaTexto { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lojaTexto strong { font-size: .92rem; color: #020b24; }
+.lojaTexto small { font-size: .76rem; color: #6b7280; }
+.ok { color: #155eef; font-size: .8rem; vertical-align: -1px; }
+.verLoja { font-size: .8rem; font-weight: 700; color: #155eef; }
+
+.acoes { display: flex; gap: 10px; margin-top: 6px; }
+.btnPrimario, .btnSecundario, .btnWhats { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 26px; border-radius: 24px; font: inherit; font-size: .9rem; font-weight: 700; text-decoration: none; transition: transform .2s ease, border-color .2s ease, color .2s ease; }
+.btnWhats { flex: 1; background: #16a34a; border: 1.5px solid #16a34a; color: #fff; box-shadow: 0 4px 14px rgba(22,163,74,.3); }
+.btnPrimario { margin-top: 6px; background: #155eef; border: 1.5px solid #155eef; color: #fff; }
+.btnSecundario { background: #fff; border: 1.5px solid #d1d5db; color: #171717; }
+.btnWhats:hover, .btnPrimario:hover { transform: translateY(-2px); }
+.btnSecundario:hover { border-color: #155eef; color: #155eef; }
+.nota { margin: 4px 0 0; font-size: .76rem; color: #6b7280; line-height: 1.5; }
+
+.mais { margin-top: 48px; }
+.mais h2 { margin: 0 0 14px; font-size: 1.3rem; font-weight: 800; color: #020b24; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.vazio { text-align: center; color: #6b7280; padding: 48px 0; }
+
+@media (max-width: 860px) { .pagina { padding: 20px 20px 64px; } .topo { gap: 24px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .pagina { padding: 12px 16px 56px; }
+  .topo { grid-template-columns: minmax(0, 1fr); }
+  .imagem { border-radius: 16px; }
+  .detalhes h1 { font-size: 1.4rem; }
+  .acoes { flex-direction: column; }
+  .grid { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .pagina * { transition: none !important; } }

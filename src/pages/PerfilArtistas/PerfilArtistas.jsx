@@ -9,10 +9,15 @@ import {
   FaTag,
   FaCheckCircle,
   FaCalendarAlt,
+  FaPen,
+  FaPlus,
+  FaEye,
 } from "react-icons/fa";
+import NavBar from "../../components/Layout/NavBar/NavBar";
 import { obterPerfilArtista } from "./mockperfilartistas";
 import style from "./PerfilArtistas.module.css";
 import { formatarNumero } from "../../utils/formatar";
+import { ID_ARTISTA_LOGADO, LIMITE_BIO } from "../../utils/sessaoPerfil";
 
 // Rota: <Route path="/artista/:id" element={<PerfilArtista />} />
 // O :id vem do card clicado na página Artistas. Numa versão ligada à API,
@@ -37,34 +42,61 @@ function PerfilArtista() {
   const artista = obterPerfilArtista(id);
   const [tabAtiva, setTabAtiva] = useState("obras");
   const [aSeguir, setASeguir] = useState(false);
+  const [bio, setBio] = useState("");
+  const [aEditar, setAEditar] = useState(false);
+  const [rascunho, setRascunho] = useState("");
 
-  // Ao abrir outro artista: volta ao topo e reinicia tab e botão seguir
+  // Dono do perfil: o artista autenticado a ver a sua própria página
+  const ehDono = artista ? artista.id === ID_ARTISTA_LOGADO : false;
+
+  // Ao abrir outro artista: volta ao topo e reinicia tab, seguir e edição
   useEffect(() => {
     window.scrollTo(0, 0);
     setTabAtiva("obras");
     setASeguir(false);
+    setAEditar(false);
+    if (artista) setBio(artista.bio);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
+
+  function abrirEdicao() {
+    setRascunho(bio);
+    setAEditar(true);
+    setTabAtiva("sobre");
+  }
+
+  function guardarBio() {
+    // TODO (API): PATCH /api/artistas/:id { bio }
+    setBio(rascunho.trim());
+    setAEditar(false);
+  }
 
   if (!artista) {
     return (
       <>
-      
+        <NavBar />
         <main className={style.pagina}>
           <p className={style.vazio}>
             Artista não encontrado.{" "}
             <Link to="/artistas">Voltar à lista de artistas</Link>
           </p>
         </main>
-        
+        <Footer />
       </>
     );
   }
 
   return (
     <>
-     
+      <NavBar />
 
       <main className={style.pagina}>
+        {ehDono && (
+          <p className={style.avisoDono}>
+            <FaEye aria-hidden="true" /> Este é o teu perfil. É assim que os outros te veem.
+          </p>
+        )}
+
         {/* ===== Capa + avatar ===== */}
         <div className={style.capa}>
           <img src={artista.capa} alt="" />
@@ -102,15 +134,30 @@ function PerfilArtista() {
           </div>
 
           <div className={style.botoesHero}>
-            <Link to="/mensagens" className={style.btnSecundario}>
-              <FaEnvelope aria-hidden="true" /> Mensagem
-            </Link>
-            <button
-              className={aSeguir ? `${style.btnPrimario} ${style.aSeguir}` : style.btnPrimario}
-              onClick={() => setASeguir((s) => !s)}
-            >
-              {aSeguir ? "A seguir" : "+ Seguir"}
-            </button>
+            {ehDono ? (
+              <>
+                <button type="button" className={style.btnSecundario} onClick={abrirEdicao}>
+                  <FaPen aria-hidden="true" /> Editar perfil
+                </button>
+                <Link to="/publicar" className={style.btnPrimario}>
+                  <FaPlus aria-hidden="true" /> Publicar obra
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link to="/mensagens" className={style.btnSecundario}>
+                  <FaEnvelope aria-hidden="true" /> Mensagem
+                </Link>
+                <button
+                  type="button"
+                  className={aSeguir ? `${style.btnPrimario} ${style.aSeguir}` : style.btnPrimario}
+                  onClick={() => setASeguir((s) => !s)}
+                  aria-pressed={aSeguir}
+                >
+                  {aSeguir ? "A seguir" : "+ Seguir"}
+                </button>
+              </>
+            )}
           </div>
         </header>
 
@@ -154,10 +201,17 @@ function PerfilArtista() {
         {/* ===== Conteúdo das tabs ===== */}
         {tabAtiva === "obras" && (
           <section className={style.secao}>
-            {artista.obras.length === 0 ? (
+            {artista.obras.length === 0 && !ehDono ? (
               <p className={style.vazio}>Este artista ainda não publicou obras.</p>
             ) : (
               <div className={style.gridObras}>
+                {ehDono && (
+                  <Link to="/publicar" className={style.novaObra}>
+                    <span className={style.novaObraIcone}><FaPlus aria-hidden="true" /></span>
+                    <strong>Publicar nova obra</strong>
+                    <small>Mostra o teu trabalho à comunidade</small>
+                  </Link>
+                )}
                 {artista.obras.map((obra) => (
                   <Link
                     key={obra.id}
@@ -185,7 +239,30 @@ function PerfilArtista() {
             <div className={style.sobreGrid}>
               <div className={style.sobreBloco}>
                 <h2 className={style.secaoTitulo}>Sobre {artista.nome.split(" ")[0]}</h2>
-                <p className={style.bioTexto}>{artista.bio}</p>
+                {aEditar ? (
+                  <>
+                    <label htmlFor="bio-edit" className={style.srOnly}>Biografia</label>
+                    <textarea
+                      id="bio-edit"
+                      className={style.textarea}
+                      value={rascunho}
+                      maxLength={LIMITE_BIO}
+                      rows={6}
+                      onChange={(e) => setRascunho(e.target.value)}
+                    />
+                    <div className={style.editarRodape}>
+                      <span className={style.contador}>{rascunho.length}/{LIMITE_BIO}</span>
+                      <button type="button" className={style.btnSecundario} onClick={() => setAEditar(false)}>
+                        Cancelar
+                      </button>
+                      <button type="button" className={style.btnPrimario} onClick={guardarBio} disabled={!rascunho.trim()}>
+                        Guardar
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <p className={style.bioTexto}>{bio}</p>
+                )}
 
                 <div className={style.redesLista}>
                   {artista.redes.instagram && (
@@ -208,9 +285,11 @@ function PerfilArtista() {
                   <li><FaPalette aria-hidden="true" /> {artista.tecnica}</li>
                   <li><FaCalendarAlt aria-hidden="true" /> Membro desde {artista.membroDesde}</li>
                 </ul>
-                <Link to="/mensagens" className={style.btnMensagemGrande}>
-                  <FaEnvelope aria-hidden="true" /> Enviar mensagem
-                </Link>
+                {!ehDono && (
+                  <Link to="/mensagens" className={style.btnMensagemGrande}>
+                    <FaEnvelope aria-hidden="true" /> Enviar mensagem
+                  </Link>
+                )}
               </aside>
             </div>
           </section>
@@ -243,7 +322,7 @@ function PerfilArtista() {
         )}
       </main>
 
-      
+    
     </>
   );
 }

@@ -4,7 +4,6 @@ import { FaSearch, FaFire } from "react-icons/fa"
 import NavBar from "../../components/Layout/NavBar/NavBar"
 import CardArtista from "../../components/common/CardArtistas/CardArtista";
 import { ESPECIALIDADES, PAISES, mockArtistas } from "./mockArtistas";
-import Descobrir from "../../components/Descobrir/Descobrir";
 import style from "./Artistas.module.css";
 import { formatarNumero } from "../../utils/formatar";
 
@@ -21,14 +20,7 @@ function Artistas() {
   const [maisSeguidos, setMaisSeguidos] = useState(false);
   const [visiveis, setVisiveis] = useState(POR_PAGINA);
 
-  // Top 4 da semana, sempre com base na lista completa (não é afetado pelos filtros)
-  const topSemana = useMemo(
-    () =>
-      [...mockArtistas]
-        .sort((a, b) => b.visualizacoesSemana - a.visualizacoesSemana)
-        .slice(0, 4),
-    []
-  );
+ 
 
   // TODO: quando ligares à API, troca este useMemo por um fetch com
   // estes filtros como query params.
@@ -79,32 +71,9 @@ function Artistas() {
           </p>
         </div>
 
-        <Descobrir />
+        
 
-        <section className={style.topSemana}>
-          <div className={style.topTitulo}>
-            <FaFire aria-hidden="true" />
-            <span>Top artistas da semana</span>
-          </div>
-          <div className={style.topLista}>
-            {topSemana.map((a, index) => (
-              <Link key={a.id} to={`/artista/${a.id}`} className={style.topItem}>
-                <div className={style.topAvatar}>
-                  {a.foto ? (
-                    <img src={a.foto} alt={a.nome} />
-                  ) : (
-                    <span>{getIniciais(a.nome)}</span>
-                  )}
-                  <span className={style.topPosicao}>{index + 1}</span>
-                </div>
-                <span className={style.topNome}>{a.nome}</span>
-                <span className={style.topViews}>
-                  {formatarNumero(a.visualizacoesSemana)} visualizações
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
+        
 
         <div className={style.busca}>
           <FaSearch aria-hidden="true" />

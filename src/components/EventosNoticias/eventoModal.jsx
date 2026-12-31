@@ -12,34 +12,34 @@ import {
   FaRegBell,
   FaArrowRight,
 } from "react-icons/fa";
-import { formatarPeriodo } from "./mockExposicoes";
-import style from "./exposicaoModal.module.css";
+import { formatarPeriodo, TIPOS_EVENTO } from "./mockEventosNoticias";
+import style from "./eventoModal.module.css";
 
-// Janela com as fotos e o vídeo da exposição.
+// Janela com as fotos e o vídeo do evento.
 // - Esc fecha, ← → mudam de foto, Tab fica preso dentro da janela
 // - o scroll da página por trás fica bloqueado enquanto está aberta
 // - é renderizada no <body> (portal) para não ser cortada por nenhum
 //   contentor do Feed
-function ExposicaoModal({ exposicao, lembrar, aoLembrar, aoFechar }) {
-  const { estado } = exposicao;
+function EventoModal({ evento, lembrar, aoLembrar, aoFechar }) {
+  const { estado } = evento;
 
   // mídia unificada: vídeo primeiro (se existir), depois as fotos
   const midias = useMemo(() => {
-    const lista = exposicao.fotos.map((src, i) => ({
+    const lista = evento.fotos.map((src, i) => ({
       tipo: "foto",
       src,
-      alt: `${exposicao.titulo} — foto ${i + 1}`,
+      alt: `${evento.titulo} — foto ${i + 1}`,
     }));
-    if (exposicao.video) {
+    if (evento.video) {
       lista.unshift({
         tipo: "video",
-        src: exposicao.video.src,
-        poster: exposicao.video.poster,
-        alt: exposicao.video.titulo || `Vídeo de ${exposicao.titulo}`,
+        src: evento.video.src,
+        poster: evento.video.poster,
+        alt: evento.video.titulo || `Vídeo de ${evento.titulo}`,
       });
     }
     return lista;
-  }, [exposicao]);
+  }, [evento]);
 
   const [i, setI] = useState(0);
   const dialogRef = useRef(null);
@@ -169,7 +169,7 @@ function ExposicaoModal({ exposicao, lembrar, aoLembrar, aoFechar }) {
                   key={m.src}
                   className={n === i ? `${style.mini} ${style.miniAtiva}` : style.mini}
                   onClick={() => setI(n)}
-                  aria-label={m.tipo === "video" ? "Ver vídeo" : `Ver foto ${n + (exposicao.video ? 0 : 1)}`}
+                  aria-label={m.tipo === "video" ? "Ver vídeo" : `Ver foto ${n + (evento.video ? 0 : 1)}`}
                   aria-current={n === i}
                 >
                   <img src={m.tipo === "video" ? m.poster : m.src} alt="" loading="lazy" />
@@ -189,31 +189,32 @@ function ExposicaoModal({ exposicao, lembrar, aoLembrar, aoFechar }) {
           <span className={`${style.estado} ${style[`estado_${estado.chave}`]}`}>
             {estado.rotulo}
           </span>
+          <span className={style.tipoEvento}>{TIPOS_EVENTO[evento.tipo]}</span>
 
-          <h2 id="exp-titulo">{exposicao.titulo}</h2>
+          <h2 id="exp-titulo">{evento.titulo}</h2>
 
-          <Link to={exposicao.galeria.to} className={style.galeria} onClick={aoFechar}>
-            {exposicao.galeria.nome}
+          <Link to={evento.organizador.to} className={style.galeria} onClick={aoFechar}>
+            Organizado por {evento.organizador.nome}
           </Link>
 
           <ul className={style.detalhes}>
             <li>
               <FaRegCalendarAlt aria-hidden="true" />
-              {formatarPeriodo(exposicao.inicio, exposicao.fim)}
+              {formatarPeriodo(evento.inicio, evento.fim)}
             </li>
             <li>
               <FaMapMarkerAlt aria-hidden="true" />
-              {exposicao.local}, {exposicao.cidade}
+              {evento.local}, {evento.cidade}
             </li>
           </ul>
 
-          <p className={style.descricao}>{exposicao.descricao}</p>
+          <p className={style.descricao}>{evento.descricao}</p>
 
-          {exposicao.artistas?.length > 0 && (
+          {evento.artistas?.length > 0 && (
             <div className={style.artistas}>
-              <h3>Artistas</h3>
+              <h3>Participantes</h3>
               <ul>
-                {exposicao.artistas.map((a) => (
+                {evento.artistas.map((a) => (
                   <li key={a}>{a}</li>
                 ))}
               </ul>
@@ -232,8 +233,8 @@ function ExposicaoModal({ exposicao, lembrar, aoLembrar, aoFechar }) {
                 {lembrar ? "Lembrete ativo" : "Lembrar-me"}
               </button>
             )}
-            <Link to={exposicao.galeria.to} className={style.btnSec} onClick={aoFechar}>
-              Ver galeria <FaArrowRight aria-hidden="true" />
+            <Link to={evento.organizador.to} className={style.btnSec} onClick={aoFechar}>
+              {evento.organizador.tipo === "artista" ? "Ver artista" : "Ver galeria"} <FaArrowRight aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -243,4 +244,4 @@ function ExposicaoModal({ exposicao, lembrar, aoLembrar, aoFechar }) {
   );
 }
 
-export default ExposicaoModal;
+export default EventoModal;

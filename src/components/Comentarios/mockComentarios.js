@@ -5,10 +5,23 @@
 
 export const LIMITE_COMENTARIO = 500;
 
+// Quem comenta. "perfil" é o link para a página do utilizador:
+//   artista -> /artista/:id · galeria -> /galeria/:id · colecionador -> /colecionador/:id
+// Os colecionadores são os do mockPerfilColecionador (ids 1, 2 e 3).
+// TODO (API): o comentário vem com { autor: { id, nome, foto, tipo } } e o
+// link é montado a partir do tipo + id.
 const AUTORES = [
-  "Amara Duarte", "David Mendes", "Inês Cardoso", "Tomás Neto",
-  "Helena Baptista", "Nuno Alves", "Sofia Lourenço", "Kiala Fernandes",
+  { nome: "Helena Baptista", tipo: "colecionador", perfil: "/colecionador/1" },
+  { nome: "Amara Duarte", tipo: "artista", perfil: "/artista/3" },
+  { nome: "Miguel Tavares", tipo: "colecionador", perfil: "/colecionador/2" },
+  { nome: "David Mendes", tipo: "artista", perfil: "/artista/8" },
+  { nome: "Dália Mucavele", tipo: "colecionador", perfil: "/colecionador/3" },
+  { nome: "Galeria Kianda", tipo: "galeria", perfil: "/galeria/1" },
+  { nome: "Inês Cardoso", tipo: "artista", perfil: "/artista/2" },
+  { nome: "Tomás Neto", tipo: "artista", perfil: "/artista/4" },
 ];
+
+export const ROTULO_TIPO = { colecionador: "Colecionador", artista: "Artista", galeria: "Galeria" };
 
 const TEXTOS = [
   "Que trabalho incrível! As cores têm uma energia diferente.",
@@ -30,7 +43,9 @@ export function obterComentarios(postId, total = 6) {
     const n = (postId * 3 + i) % AUTORES.length;
     return {
       id: `c-${postId}-${i}`,
-      autor: AUTORES[n],
+      autor: AUTORES[n].nome,
+      tipo: AUTORES[n].tipo,
+      perfil: AUTORES[n].perfil,
       foto: null,
       texto: TEXTOS[(postId + i * 2) % TEXTOS.length],
       tempo: unidades[i],

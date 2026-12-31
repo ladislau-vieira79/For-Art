@@ -9,12 +9,16 @@ import {
   FaTag,
   FaCheckCircle,
   FaBuilding,
+  FaPen,
+  FaPlus,
+  FaEye,
 } from "react-icons/fa";
-
+import NavBar from "../../../components/Layout/NavBar/NavBar";
 import CardArtista from "../../../components/common/CardArtistas/CardArtista";
 import { obterPerfilGaleria } from "./MockPerfilGaleria";
 import style from "./PerfilGaleria.module.css";
 import { formatarNumero } from "../../../utils/formatar";
+import { ID_GALERIA_LOGADA, LIMITE_BIO } from "../../../utils/sessaoPerfil";
 
 // Rota: <Route path="/galeria/:id" element={<PerfilGaleria />} />
 // O :id vem do card clicado na página Galerias. Numa versão ligada à API,
@@ -41,34 +45,61 @@ function PerfilGaleria() {
   const galeria = obterPerfilGaleria(id);
   const [tabAtiva, setTabAtiva] = useState("sobre");
   const [aSeguir, setASeguir] = useState(false);
+  const [sobre, setSobre] = useState("");
+  const [aEditar, setAEditar] = useState(false);
+  const [rascunho, setRascunho] = useState("");
 
-  // Ao abrir outra galeria: volta ao topo e reinicia tab e botão seguir
+  // Dona do perfil: a galeria autenticada a ver a sua própria página
+  const ehDono = galeria ? galeria.id === ID_GALERIA_LOGADA : false;
+
+  // Ao abrir outra galeria: volta ao topo e reinicia tab, seguir e edição
   useEffect(() => {
     window.scrollTo(0, 0);
     setTabAtiva("sobre");
     setASeguir(false);
+    setAEditar(false);
+    if (galeria) setSobre(galeria.sobre);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
+
+  function abrirEdicao() {
+    setRascunho(sobre);
+    setAEditar(true);
+    setTabAtiva("sobre");
+  }
+
+  function guardarSobre() {
+    // TODO (API): PATCH /api/galerias/:id { sobre }
+    setSobre(rascunho.trim());
+    setAEditar(false);
+  }
 
   if (!galeria) {
     return (
       <>
-      
+        <NavBar />
         <main className={style.pagina}>
           <p className={style.vazio}>
             Galeria não encontrada.{" "}
             <Link to="/galerias">Voltar à lista de galerias</Link>
           </p>
         </main>
-        
+        <Footer />
       </>
     );
   }
 
   return (
     <>
-    
+      <NavBar />
 
       <main className={style.pagina}>
+        {ehDono && (
+          <p className={style.avisoDono}>
+            <FaEye aria-hidden="true" /> Este é o perfil da tua galeria. É assim que os outros o veem.
+          </p>
+        )}
+
         {/* ===== Capa + logo ===== */}
         <div className={style.capa}>
           <img src={galeria.capa} alt="" />
@@ -105,15 +136,30 @@ function PerfilGaleria() {
           </div>
 
           <div className={style.botoesHero}>
-            <Link to="/mensagens" className={style.btnSecundario}>
-              <FaEnvelope aria-hidden="true" /> Contactar
-            </Link>
-            <button
-              className={aSeguir ? `${style.btnPrimario} ${style.aSeguir}` : style.btnPrimario}
-              onClick={() => setASeguir((s) => !s)}
-            >
-              {aSeguir ? "A seguir" : "+ Seguir"}
-            </button>
+            {ehDono ? (
+              <>
+                <button type="button" className={style.btnSecundario} onClick={abrirEdicao}>
+                  <FaPen aria-hidden="true" /> Editar perfil
+                </button>
+                <Link to="/publicar" className={style.btnPrimario}>
+                  <FaPlus aria-hidden="true" /> Publicar obra
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link to="/mensagens" className={style.btnSecundario}>
+                  <FaEnvelope aria-hidden="true" /> Contactar
+                </Link>
+                <button
+                  type="button"
+                  className={aSeguir ? `${style.btnPrimario} ${style.aSeguir}` : style.btnPrimario}
+                  onClick={() => setASeguir((s) => !s)}
+                  aria-pressed={aSeguir}
+                >
+                  {aSeguir ? "A seguir" : "+ Seguir"}
+                </button>
+              </>
+            )}
           </div>
         </header>
 
@@ -162,7 +208,30 @@ function PerfilGaleria() {
             <div className={style.sobreGrid}>
               <div className={style.bloco}>
                 <h2 className={style.secaoTitulo}>Sobre a galeria</h2>
-                <p className={style.texto}>{galeria.sobre}</p>
+                {aEditar ? (
+                  <>
+                    <label htmlFor="sobre-edit" className={style.srOnly}>Sobre a galeria</label>
+                    <textarea
+                      id="sobre-edit"
+                      className={style.textarea}
+                      value={rascunho}
+                      maxLength={LIMITE_BIO}
+                      rows={6}
+                      onChange={(e) => setRascunho(e.target.value)}
+                    />
+                    <div className={style.editarRodape}>
+                      <span className={style.contador}>{rascunho.length}/{LIMITE_BIO}</span>
+                      <button type="button" className={style.btnSecundario} onClick={() => setAEditar(false)}>
+                        Cancelar
+                      </button>
+                      <button type="button" className={style.btnPrimario} onClick={guardarSobre} disabled={!rascunho.trim()}>
+                        Guardar
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <p className={style.texto}>{sobre}</p>
+                )}
                 <div className={style.tags}>
                   {galeria.areas.map((a) => (
                     <span key={a} className={style.tag}>{a}</span>
@@ -177,9 +246,11 @@ function PerfilGaleria() {
                   <li><FaBuilding aria-hidden="true" /> {galeria.areaInteresse}</li>
                   <li><FaEnvelope aria-hidden="true" /> {galeria.contacto.email}</li>
                 </ul>
-                <Link to="/mensagens" className={style.btnContactoGrande}>
-                  <FaEnvelope aria-hidden="true" /> Enviar mensagem
-                </Link>
+                {!ehDono && (
+                  <Link to="/mensagens" className={style.btnContactoGrande}>
+                    <FaEnvelope aria-hidden="true" /> Enviar mensagem
+                  </Link>
+                )}
               </aside>
             </div>
           </section>
@@ -188,6 +259,13 @@ function PerfilGaleria() {
         {tabAtiva === "obras" && (
           <section className={style.secao}>
             <div className={style.gridObras}>
+              {ehDono && (
+                <Link to="/publicar" className={style.novaObra}>
+                  <span className={style.novaObraIcone}><FaPlus aria-hidden="true" /></span>
+                  <strong>Publicar nova obra</strong>
+                  <small>Acrescenta obras à galeria</small>
+                </Link>
+              )}
               {galeria.obras.map((obra) => (
                 <Link key={obra.id} to={`/obra/${obra.id}`} className={style.obraCard}>
                   <div className={style.obraImgWrapper}>
@@ -260,15 +338,17 @@ function PerfilGaleria() {
                 <li><FaGlobe aria-hidden="true" /> {galeria.contacto.site}</li>
                 <li><FaInstagram aria-hidden="true" /> {galeria.contacto.instagram}</li>
               </ul>
-              <Link to="/mensagens" className={style.btnContactoGrande}>
-                <FaEnvelope aria-hidden="true" /> Enviar mensagem à galeria
-              </Link>
+              {!ehDono && (
+                <Link to="/mensagens" className={style.btnContactoGrande}>
+                  <FaEnvelope aria-hidden="true" /> Enviar mensagem à galeria
+                </Link>
+              )}
             </div>
           </section>
         )}
       </main>
 
-      
+     
     </>
   );
 }

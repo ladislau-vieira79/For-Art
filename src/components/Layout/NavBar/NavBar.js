@@ -11,7 +11,7 @@ import {
   FaRegComment,
   FaSignOutAlt,
 } from "react-icons/fa";
-import { FiHome, FiImage, FiCompass, FiUsers, FiInfo, FiBookOpen } from "react-icons/fi";
+import { FiHome, FiImage, FiCompass, FiUsers, FiInfo, FiBookOpen, FiShoppingBag, FiCalendar } from "react-icons/fi";
 import MenuLateral from "../menuLateral/menuLateral";
 import { NavBarContext } from "./NavBarContext";
 import { mockUsuario } from "./mockSessao";
@@ -22,6 +22,8 @@ const LINKS = [
   { label: "Explorar", to: "/explorar", icone: <FiCompass /> },
   { label: "Artistas", to: "/artistas", icone: <FiUsers /> },
   { label: "Cursos", to: "/cursos", icone: <FiBookOpen /> },
+  { label: "Materiais", to: "/materiais", icone: <FiShoppingBag /> },   
+  { label: "Eventos", to: "/eventos-noticias", icone: <FiCalendar /> },
   { label: "Sobre nós", to: "/sobre", icone: <FiInfo /> },
 ];
 

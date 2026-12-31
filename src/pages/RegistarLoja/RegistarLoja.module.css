@@ -1,0 +1,57 @@
+.pagina, .pagina *, .pagina *::before, .pagina *::after { box-sizing: border-box; }
+.pagina { max-width: 720px; margin: 0 auto; padding: 32px 24px 72px; }
+.topo { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.icone { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 16px; background: #eef3ff; color: #155eef; font-size: 1.4rem; display: flex; align-items: center; justify-content: center; }
+.topo h1 { margin: 0 0 4px; font-size: 1.6rem; font-weight: 800; color: #020b24; letter-spacing: -.4px; }
+.topo p { margin: 0; color: #555; font-size: .92rem; line-height: 1.5; }
+
+.form { display: flex; flex-direction: column; gap: 20px; padding: 28px; background: #fff; border: 1px solid #e5e7eb; border-radius: 20px; }
+.logoBloco { display: flex; align-items: center; gap: 16px; }
+.logoBloco strong { display: block; font-size: .9rem; color: #020b24; }
+.logoBloco small { display: block; font-size: .76rem; color: #6b7280; margin-top: 2px; }
+.logoBtn { flex: 0 0 auto; width: 84px; height: 84px; border-radius: 20px; border: 2px dashed #b9cdfb; background: #f5f8ff; color: #155eef; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; padding: 0; transition: background .2s ease, border-color .2s ease; }
+.logoBtn:hover { background: #eaf1ff; border-color: #155eef; }
+.logoBtn img { width: 100%; height: 100%; object-fit: cover; }
+
+.campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; border: none; padding: 0; margin: 0; }
+.campo label, .campo legend { font-size: .85rem; font-weight: 700; color: #171717; padding: 0; margin-bottom: 6px; }
+.campo small { font-weight: 400; color: #6b7280; }
+.campo input:not([type=checkbox]), .campo select, .campo textarea { width: 100%; padding: 12px 14px; border: 1.5px solid #d1d5db; border-radius: 12px; font: inherit; font-size: .92rem; color: #171717; background: #fff; }
+.campo textarea { resize: vertical; line-height: 1.55; }
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: #155eef; box-shadow: 0 0 0 3px rgba(21,94,239,.15); }
+.comErro input:not([type=checkbox]), .comErro select, .comErro textarea { border-color: #dc2626; }
+.erro { font-size: .78rem; color: #dc2626; font-weight: 600; }
+.contador { align-self: flex-end; font-size: .74rem; color: #6b7280; }
+.linha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { height: 38px; padding: 0 16px; border-radius: 19px; border: 1.5px solid #d1d5db; background: #fff; color: #374151; font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; transition: all .2s ease; }
+.chip:hover { border-color: #155eef; color: #155eef; }
+.chipAtivo, .chipAtivo:hover { background: #155eef; border-color: #155eef; color: #fff; }
+.chip:focus-visible, .logoBtn:focus-visible, .btnPrimario:focus-visible, .btnSecundario:focus-visible { outline: 3px solid #155eef; outline-offset: 2px; }
+
+.aviso { margin: 0; padding: 12px 14px; background: #fff4e0; border: 1px solid #ffe2b0; border-radius: 12px; color: #7a4a00; font-size: .8rem; line-height: 1.55; }
+.termos { display: flex; align-items: flex-start; gap: 10px; font-size: .85rem; font-weight: 400 !important; color: #374151 !important; cursor: pointer; }
+.termos input { margin-top: 3px; width: 18px; height: 18px; accent-color: #155eef; flex: 0 0 auto; }
+
+.btnPrimario, .btnSecundario { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 28px; border-radius: 24px; font: inherit; font-size: .9rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .2s ease, background .2s ease; }
+.btnPrimario { border: none; background: #155eef; color: #fff; box-shadow: 0 4px 14px rgba(21,94,239,.3); }
+.btnPrimario:hover:not(:disabled) { transform: translateY(-2px); background: #1c50c9; }
+.btnPrimario:disabled { opacity: .6; cursor: wait; }
+.btnSecundario { border: 1.5px solid #d1d5db; background: #fff; color: #171717; }
+.btnSecundario:hover { border-color: #155eef; color: #155eef; }
+
+.sucesso { text-align: center; padding: 56px 24px; background: #fff; border: 1px solid #e5e7eb; border-radius: 20px; }
+.sucesso > svg { font-size: 3rem; color: #16a34a; }
+.sucesso h1 { margin: 14px 0 8px; font-size: 1.6rem; font-weight: 800; color: #020b24; }
+.sucesso p { margin: 0 0 24px; color: #555; }
+.sucessoBotoes { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 640px) {
+  .pagina { padding: 20px 16px 56px; }
+  .form { padding: 20px 16px; }
+  .linha { grid-template-columns: minmax(0, 1fr); }
+  .topo h1 { font-size: 1.35rem; }
+  .btnPrimario { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .pagina * { transition: none !important; } }

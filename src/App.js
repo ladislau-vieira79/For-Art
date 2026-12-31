@@ -19,7 +19,14 @@ import Notificacoes from "./pages/Notificacoes/Notificacoes";
 import Cursos from "./pages/Cursos/cursos";
 import Colecao from "./pages/Colecao/colecao";
 import PerfilArtistas from "./pages/PerfilArtistas/PerfilArtistas";
+import PerfilColecionador from "./pages/PerfilColecionador/PerfilColecionador"
 import Feed from './pages/Feed/Feed'
+import Materiais from "./pages/Materiais/Materiais";
+import Loja from "./pages/Loja/Loja";
+import Produto from "./pages/Produto/Produto";
+import RegistarLoja from "./pages/RegistarLoja/RegistarLoja";
+import PainelLoja from "./pages/PainelLoja/PainelLoja";
+import PaginaEventosNoticias from "./pages/EventosNoticias/PaginaEventosNoticias";
  
 
 
@@ -51,6 +58,13 @@ function App() {
           <Route path="/notificacoes" element={<Notificacoes />} />
           <Route path="/publicar" element={<PublicarObra />} />
           <Route path="/publicar-curso" element={<PublicarCurso />} />
+          <Route path="/colecionador/:id" element={<PerfilColecionador />} />
+          <Route path="/materiais" element={<Materiais />} />
+          <Route path="/loja/:id" element={<Loja />} />
+          <Route path="/produto/:id" element={<Produto />} />
+          <Route path="/registar-loja" element={<RegistarLoja />} />
+          <Route path="/minha-loja" element={<PainelLoja />} />
+          <Route path="/eventos-noticias" element={<PaginaEventosNoticias />} />
         </Routes>
       </LayoutMobile>
     </BrowserRouter>

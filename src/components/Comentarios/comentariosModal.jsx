@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Link } from "react-router-dom";
 import { FaTimes, FaHeart, FaRegHeart, FaPaperPlane, FaRegTrashAlt } from "react-icons/fa";
 import { mockUsuario } from "../Layout/NavBar/mockSessao";
-import { LIMITE_COMENTARIO, obterComentarios } from "./mockComentarios";
+import { LIMITE_COMENTARIO, ROTULO_TIPO, obterComentarios } from "./mockComentarios";
 import style from "./comentariosModal.module.css";
 
 function iniciais(nome = "") {
@@ -82,6 +83,7 @@ function ComentariosModal({ post, total, aoAlterarTotal, aoFechar }) {
       id: `novo-${Date.now()}`,
       autor: usuario.nome,
       foto: usuario.foto,
+      perfil: usuario.perfilTo,
       texto: texto.trim(),
       tempo: "agora mesmo",
       gostos: 0,
@@ -160,13 +162,32 @@ function ComentariosModal({ post, total, aoAlterarTotal, aoFechar }) {
 
           {lista.map((c) => (
             <li key={c.id} className={style.item}>
-              <span className={style.avatar} aria-hidden="true">
-                {c.foto ? <img src={c.foto} alt="" /> : iniciais(c.autor)}
-              </span>
+              {c.perfil ? (
+                <Link
+                  to={c.perfil}
+                  className={`${style.avatar} ${style.avatarLink}`}
+                  onClick={aoFechar}
+                  aria-label={`Ver perfil de ${c.autor}`}
+                >
+                  {c.foto ? <img src={c.foto} alt="" /> : iniciais(c.autor)}
+                </Link>
+              ) : (
+                <span className={style.avatar} aria-hidden="true">
+                  {c.foto ? <img src={c.foto} alt="" /> : iniciais(c.autor)}
+                </span>
+              )}
 
               <div className={style.corpo}>
                 <p className={style.texto}>
-                  <strong>{c.autor}</strong> {c.texto}
+                  {c.perfil ? (
+                    <Link to={c.perfil} className={style.nomeLink} onClick={aoFechar}>{c.autor}</Link>
+                  ) : (
+                    <strong>{c.autor}</strong>
+                  )}
+                  {c.tipo && c.tipo !== "artista" && (
+                    <span className={`${style.selo} ${style[`selo_${c.tipo}`]}`}>{ROTULO_TIPO[c.tipo]}</span>
+                  )}{" "}
+                  {c.texto}
                 </p>
                 <div className={style.meta}>
                   <span>{c.tempo}</span>
